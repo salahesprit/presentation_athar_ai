@@ -15,8 +15,16 @@
 <div id="back" class="stage"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="track"></div>
+<canvas id="hall" aria-hidden="true"></canvas>
 <main id="stage" class="stage"></main>
 
+<section id="visit" hidden aria-label="Virtual museum">
+  <div class="top"><button class="sound" aria-pressed="true">Voice on</button><button class="close">Leave the museum</button></div>
+  <p class="help">Arrows to walk, drag to look around</p>
+  <div class="panel"><p class="what"></p><p class="when"></p><p class="said" aria-live="polite"></p><div class="chips"></div>
+    <form><input aria-label="Your question" placeholder="Ask Hannibal a question"><button>Ask</button></form></div>
+  <div class="move"><button class="prev">Previous</button><button class="next">Next object</button></div>
+</section>
 <nav id="hud" aria-label="Slides">
   <button id="prev" aria-label="Previous slide">&#8592;</button>
   <button id="count" aria-label="All slides"></button>

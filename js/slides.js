@@ -30,6 +30,14 @@ const icon = {
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${icon[n]}</svg>`;
 
+/* ---------- the virtual museum: "at" is the object you stop at (see js/museum-data.js) ---------- */
+const visitButton = `<button class="enter" data-visit data-a>Visit freely</button>`;
+const QUESTIONS = ["What is it?", "How old is it?", "Is something written on it?", "What does it show?", "Is it damaged?", "How did it look when new?"];
+const exhibit = (at, name, when, says, facts) => ({ cls: "museum side", name, at, shot: at, html: `${img("museum" + at, "flat bg")}
+  <div class="text"><p class="tag" data-a>${when}</p>${h(name)}<blockquote data-a>“${says}”</blockquote><p class="facts" data-a>${facts}</p></div>` });
+const vision = (at, shot, tag, title, text, ask, answer) => ({ cls: "museum vision" + (at === "class" ? " side" : ""), name: tag, at, solo: true, html: `${img(shot, "flat bg")}
+  <div class="text"><p class="tag" data-a>${tag}</p>${h(title)}<p class="lead" data-a>${text}</p><div class="talk"><p class="q1" data-a>${ask}</p><p class="a1" data-a>${answer}</p></div></div>` });
+
 /* ---------- slides 18 to 25: the eight objectives ---------- */
 const objective = (n, o) => ({
   cls: "obj " + (n < 5 ? "understand" : "preserve"),
@@ -220,6 +228,17 @@ const SLIDES = [
     .map(([d,f,t,y], i) => `<figure data-item data-x="${(i - 1) * 560}" data-y="0" data-big="1.32">${turn(d, 48, f, 800, 800)}<figcaption><b>${t}</b>${y}</figcaption></figure>`).join("")}</div>
   <p class="foot">Real objects, scanned in 3D by their museum, inside ATHAR.</p>` },
 
+{ cls: "museum intro", name: "Virtual museum", at: -1, html: `${img("museum-1", "flat bg")}
+  <div class="text"><p class="tag" data-a>Our virtual museum</p>${h("Step inside|the museum")}
+  <p class="lead" data-a>Hannibal walks with you through our collection and explains the project.</p>
+  <blockquote data-a>“You give me one photo. Eight models study it. Then I tell you its story.”</blockquote>${visitButton}</div>` },
+exhibit(0, "Punic coin|of Tanit", "ca. 350–320 BC", "Tanit and the horse, on a silver piece two and a half centimetres wide: a Punic coin from Sicily.", "Silver, Ø 2.5 cm. The Cleveland Museum of Art"),
+exhibit(4, "Vespasian, recut|from a Nero", "AD 64–79", "Look closely: Nero hides beneath Vespasian. Rome recut the face it wished to forget.", "Marble, 40 cm. The Cleveland Museum of Art"),
+{ cls: "museum side", name: "Ask Hannibal", at: 6, html: `${img("museum6", "flat bg")}
+  <div class="text"><p class="tag" data-a>The Apis bull, 400–100 BC</p>${h("Ask him|what you want")}
+  <div class="asks" data-a>${QUESTIONS.slice(0, 5).map((q, i) => `<button data-ask="${i}">${q}</button>`).join("")}</div>
+  <blockquote data-a id="reply">“A bull buried like a king: here is Apis, god of Memphis.”</blockquote>${visitButton}</div>` },
+
 /* 15 */ { cls: "goals", name: "Objectives", html: `
   ${h("Objectives of our solution")}
   ${[["Understand the object","u",[["Artifact Type","Family, sub-family and material","Macro-F1"],["Civilisation","One of 10 civilisations","Accuracy, macro-F1"],["Text Recognition","Hieroglyphs &amp; medieval Latin","Error rate, CER"],["Greek OCR","Printed ancient Greek editions","CER"]]],["Preserve the object","p",[["Damage Segmentation","Material loss, peeling, cracks","IoU, Dice"],["Generative Restoration","Learned inpainting","LPIPS, PSNR, SSIM"],["Virtual Restoration","Geometry first, diffusion second","Coverage, visual check"],["Fragment Reassembly","Find which pieces touched","AUC, Top-k"]]]]
@@ -277,6 +296,11 @@ const SLIDES = [
   ${h("Limitations &amp; future work")}
   <div class="two">${[["Limitations",["Mostly museum photos: real field photos not yet evaluated","Simulated damage and synthetic hieroglyph data","Thin cracks and real fragments remain hard","Some test sets small or still sealed"]],["Future work",["Collect real field photos with museums and the INP","Link damage segmentation to automatic restoration","Quantitative protocol for virtual restoration","Mobile app and Arabic voice for Hannibal"]]].map(([t,l]) => `<section><h3 data-a>${t}</h3>${l.map(x => `<p data-a>${x}</p>`).join("")}</section>`).join("")}</div>
   <p class="punch" data-a>One photo. Eight models. One story.</p>` },
+
+vision(7, "museum7", "Perspective: museums", "Tomorrow, beside|every statue", "In real museums, an avatar stands next to the statue. Visitors ask it whatever they want, in their own language.",
+  "What colours did you have?", "“Originally the skin was painted reddish brown, the wig black and the kilt white.”"),
+vision("class", "museumclass", "Perspective: schools", "In class, history|answers back", "In private schools too, students learn history by talking with the avatars of those who made it.",
+  "How did you cross the Alps?", "“In 218 BC, with my army and my elephants. Many never reached Italy.”"),
 
 /* 31 */ { cls: "team", name: "The team", behind: "<h2>Thank</h2><h2>you</h2>", html: `
   <p class="q" data-a>Questions?</p>
