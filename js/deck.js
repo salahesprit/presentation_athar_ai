@@ -18,7 +18,7 @@
     let back = null; if (d.behind) { back = document.createElement("div"); back.className = "slide behind " + d.cls; back.innerHTML = d.behind; back.setAttribute("aria-hidden", "true"); $("#back").append(back); }
     const hold = kind ? LONG[kind] : .35, start = acc; acc += hold + 1;
     return { e, back, d, i, start, hold, end: start + hold, anchor: start + hold * .8, scrub: !!kind,
-      obj: /\bobj\b/.test(d.cls), phase: /\bphase\b/.test(d.cls), deal: /users|learned|sdg|results|team|goals|pipeline/.test(d.cls),
+      phase: /\bphase\b/.test(d.cls), deal: /users|learned|sdg|results|team|goals|pipeline/.test(d.cls),
       parts: [...e.querySelectorAll(".w>span,[data-a]")], screen: e.querySelector(".screen"), device: e.querySelector(".device"), foot: e.querySelector(".foot"), items: [...e.querySelectorAll("[data-item]")], shots: [...e.querySelectorAll("[data-shot]")], steps: [...e.querySelectorAll("[data-step]")],
       turns: [...e.querySelectorAll(".turn")].map(t => ({ e: t, g: t.lastChild.getContext("2d"), n: +t.dataset.count, front: +t.dataset.front, f: [], at: -1 })) };
   });
@@ -188,9 +188,7 @@
       if (!on) continue;
       let x = o.i === 0 ? 1 : clamp((s - o.start + .6) / .6); x = Math.min(x, intro);
       const q = clamp((s - o.start) / (o.hold * .65)), z = clamp((s - o.end) / .6), e = out(x), S3 = o.e.style;
-      const pO = o.obj && S[o.i - 1].obj, nO = o.obj && S[o.i + 1].obj;
-      if (z > 0) S3.transform = nO ? `translateX(${-260 * z}px)` : `translateY(${-150 * z}px)`;
-      else if (e < 1) S3.transform = pO ? `translateX(${260 * (1 - e)}px)` : "none";
+      if (z > 0) S3.transform = `translateY(${-150 * z}px)`;
       else S3.transform = "none";
       S3.opacity = z > 0 ? clamp(1 - z * 2) : clamp(e * 1.3);
       if (o.back) { const B = o.back.style; B.opacity = z > 0 ? clamp(1 - z * 1.6) : e; B.transform = `scale(${z > 0 ? 1 + z * .35 : 1.22 - .22 * e})`; }
@@ -292,21 +290,12 @@
     if (on) { settle(); exact(); S[cur].e.scrollIntoView({ block: "center" }); } else go(n, true);
   }
 
-  /* benchmark sheets */
-  const details = $("#details"), sheets = OBJ.map((o, i) => { const d = objective(i + 1, o), e = document.createElement("section"); e.className = "slide " + d.cls; e.setAttribute("aria-label", d.name); e.innerHTML = `<div class="in">${d.html}</div>`; details.querySelector(".stage").append(e); return e; });
-  let open = -1;
-  function sheet(n) { open = n; details.classList.toggle("on", n >= 0); stage.inert = n >= 0; sheets.forEach((e, i) => e.classList.toggle("now", i === n)); }
-  details.onclick = e => { const z = e.target.closest(".zoomable"); if (z) { zoom.firstElementChild.src = z.firstElementChild.src; zoom.hidden = false; } else if (!e.target.closest(".in") || e.target.closest(".close")) sheet(-1); };
-
-  const zoom = $("#zoom"), closeZoom = () => zoom.hidden = true;
-  zoom.onclick = closeZoom;
   stage.addEventListener("click", e => {
     if (overview) { const x = e.target.closest(".slide"); if (x) setOverview(false, S.findIndex(o => o.e === x)); return; }
-    const z = e.target.closest(".zoomable"), b = e.target.closest("[data-go]");
-    if (z) { zoom.firstElementChild.src = z.firstElementChild.src; zoom.hidden = false; }
+    const b = e.target.closest("[data-go]");
     if (e.target.closest("[data-visit]")) visit(true);
     const k = e.target.closest("[data-ask]"); if (k && V) { const t = MUSEUM.objects[S[cur].d.at].says[k.dataset.ask]; $("#reply").textContent = `“${t}”`; speak(t); }
-    if (b) { const g = b.dataset.go; if (g.startsWith("obj")) sheet(g.slice(3) - 1); else go(g[0] === "@" ? S.findIndex(o => o.d.name === g.slice(1)) : g - 1); }
+    if (b) { const g = b.dataset.go; go(g[0] === "@" ? S.findIndex(o => o.d.name === g.slice(1)) : g - 1); }
   });
   const full = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.();
   $("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1);
@@ -314,8 +303,6 @@
 
   addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (!zoom.hidden) { closeZoom(); e.preventDefault(); return; }
-    if (open >= 0) { const d = ["ArrowRight", "ArrowDown", "PageDown"].includes(e.key) ? 1 : ["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key) ? -1 : 0; if (d) sheet(clamp(open + d, 0, 7)); else if (e.key === "Escape") sheet(-1); else if (e.key !== "Tab" && !(e.key === "Enter" || e.key === " ")) return; if (d || e.key === "Escape") e.preventDefault(); return; }
     const k = e.key;
     if (k === "Escape" && overview) return setOverview(false);
     if (k === "o" || k === "O") return setOverview(!overview);

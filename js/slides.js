@@ -36,111 +36,18 @@ const QUESTIONS = ["What is it?", "How old is it?", "Is something written on it?
 const vision = (at, shot, tag, title, text, ask, answer) => ({ cls: "museum vision" + (at === "class" ? " side" : ""), name: tag, at, solo: true, html: `${img(shot, "flat bg")}
   <div class="text"><p class="tag" data-a>${tag}</p>${h(title)}<p class="lead" data-a>${text}</p><div class="talk"><p class="q1" data-a>${ask}</p><p class="a1" data-a>${answer}</p></div></div>` });
 
-/* ---------- benchmark sheets of the eight models: the "details" buttons open them, the PDF has them at the end ---------- */
-const objective = (n, o) => ({
-  cls: "obj " + (n < 5 ? "understand" : "preserve"),
-  name: o.title,
-  html: `
-  <header>
-    <div class="where" data-a><span>Model ${n} of 8</span><b>${n < 5 ? "Understand" : "Preserve"}</b>
-      <span class="ticks">${[1,2,3,4,5,6,7,8].map(i => `<i class="${i === n ? "on" : ""} ${i < 5 ? "u" : "p"}"></i>`).join("")}</span></div>
-    ${h(o.title)}
-    <p class="lead" data-a>${o.lead}</p>
-  </header>
-  <section class="bench">
-    <p class="data" data-a><b>Data</b> ${o.data}</p>
-    <table data-a class="${o.head.length > 4 ? "wide" : ""}" style="--rh:${Math.min(74, Math.floor(362 / o.rows.length))}px">
-      <thead><tr>${o.head.map(c => `<th>${c}</th>`).join("")}</tr></thead>
-      <tbody>${o.rows.map(r => {
-        const sel = r[0].startsWith("*"), c = [r[0].replace(/^\*/, ""), ...r.slice(1)];
-        return `<tr class="${sel ? "sel" : ""}">${c.map((v, i) => `<td>${v}${sel && !i ? "<em>selected</em>" : ""}</td>`).join("")}</tr>`;
-      }).join("")}</tbody>
-    </table>
-  </section>
-  <figure data-a><button class="zoomable" aria-label="Enlarge figure">${img("fig" + n, "", o.cap)}</button><figcaption>${o.cap}</figcaption></figure>
-  <footer>
-    <strong class="big" data-count>${o.score}</strong>
-    <p class="scorelabel" data-a>${o.label}</p>
-    <div class="interp" data-a><b>Interpretation</b><p>${o.text}</p></div>
-  </footer>`
-});
-
 /* one family of models, told simply: what it does, how well, who it helps */
 const pic = (n, t = "") => `<figure>${img("show/" + n)}${t ? `<figcaption>${t}</figcaption>` : ""}</figure>`;
+/* small bar charts: [title, [name, value in %, best model?, text to show]] */
+const bars = l => `<div class="charts">${l.map(([t, r]) => `<section data-a><h3>${t}</h3>${r.map(([n, v, on, txt]) => `<p class="${on ? "on" : ""}"><span>${n}</span><b>${txt || v.toFixed(1) + "%"}</b><u><s style="width:${v}%"></s></u></p>`).join("")}</section>`).join("")}</div>`;
 const power = o => ({ cls: "power", name: o.name, html: `
   <div class="text"><p class="tag" data-a>${o.tag}</p>${h(o.title)}
     <p class="lead" data-a>${o.lead}</p>
     <div class="nums">${o.nums.map(([n, t]) => `<p data-a><strong data-count>${n}</strong>${t}</p>`).join("")}</div>
     <p class="for" data-a>${o.value}</p>
-    <div class="more" data-a>${o.more.map(([n, t]) => `<button data-go="obj${n}">${t}</button>`).join("")}</div></div>
-  <div class="pics ${o.look}" data-a>${o.pics}</div>` });
-
-const OBJ = [
-  { title: "Artifact Type Classification",
-    lead: "Predict the family (6), sub-family (22) and material (9) of an artifact from one photograph.",
-    data: "10,951 images · The Met, Cleveland Museum of Art, Wikimedia Commons · leakage-free 70/15/15 split",
-    head: ["Backbone (frozen)", "Val F1", "Test F1", "Test acc."],
-    rows: [["ResNet-50","0.833","0.801","83.7%"],["EfficientNet-B0","0.851","0.812","84.3%"],["ConvNeXt-Tiny","0.841","0.829","85.3%"],["DINOv3-Base","0.888","0.857","88.3%"],["SigLIP 2-Base","0.895","0.878","89.7%"],["DINOv2-Base","0.898","0.866","88.6%"],["*DINOv2-Large","0.910","0.884","90.3%"]],
-    cap: "Patch-level explanation: which parts of the coin support the prediction.",
-    score: "0.884", label: "test macro-F1 on 22 sub-families (0.979 on families, 91.1% on materials)",
-    text: "Self-supervised transformers beat CNNs by 3–8 F1 points. Calibrated answers reach 94.2% precision and abstain on only 1.7% of photos." },
-  { title: "Civilisation Classification",
-    lead: "Attribute an artifact to one of 10 civilisations, from Andean and Egyptian to Islamic and Roman.",
-    data: "The Met + Cleveland open access · training set grown from 5,390 to 18,394 photos · 1,155 test photos",
-    head: ["Model", "Training data", "Accuracy", "Macro-F1"],
-    rows: [["ConvNeXt-Tiny","490 / class","78.1%","0.770"],["ConvNeXt-Large","490 / class","81.0%","0.802"],["DINOv2 ViT-B/14","490 / class","83.5%","0.828"],["DINOv2 ViT-B/14","new data","84.1%","0.836"],["*ConvNeXt-L + DINOv2","mixed","85.4%","0.848"]],
-    cap: "Grad-CAM: where the model looks, for one test photo per civilisation.",
-    score: "85.4%", label: "test accuracy (macro-F1 0.848, top-3 accuracy 95.0%)",
-    text: "More data alone gave a small, non-significant gain; the ensemble is significantly better (p = 0.049). Close civilisations (Islamic / Byzantine) remain confused." },
-  { title: "Ancient Text Recognition",
-    lead: "Read Egyptian hieroglyphs, Arabic handwriting and medieval Latin manuscripts, line by line.",
-    data: "Hieroglyphs: 23,150 synthetic images · Arabic: Muharaf, 24,494 real lines (19th–21st c., non-commercial licence) · Latin: CATMuS, 30,000 real training lines",
-    head: ["Model", "Test set", "Error rate", "Also"],
-    rows: [["*CRNN-CTC","Hieroglyph words","0.62%","98.2% exact"],["*CRNN-CTC","Hieroglyph lines","3.17%","73.1% exact"],["CRNN-CTC","187 short lines","4.10%","79.1% exact"],["TrOCR-small","187 short lines","13.32%","51.9% exact"],["*CRNN-CTC","Arabic handwriting","CER 14.23%","WER 42.9%"],["TrOCR Arabic","Arabic handwriting","CER 15.67%","WER 35.5%"],["*CRNN-CTC","Medieval Latin","CER 6.94%","WER 31.5%"]],
-    cap: "Medieval Latin test lines with ground truth and prediction.",
-    score: "0.62%", label: "error on hieroglyph words (Latin CER 6.94%, Arabic 14.23%)",
-    text: "CRNN-CTC beats TrOCR on hieroglyphs. On Arabic it makes fewer character errors, but TrOCR gets more whole words right. Hieroglyph images are synthetic and the test words also appear in training." },
-  { title: "Polytonic Greek OCR",
-    lead: "Read printed polytonic Greek, with its accents and breathings, from 18th–20th-century editions.",
-    data: "Pogretra v1.0 · 23,194 curated lines · split by book group: no book shared between sets",
-    head: ["Type family", "Val lines", "CER epoch 2", "CER best"],
-    rows: [["German serifs","547","9.55%","5.69%"],["Porson","1,388","6.61%","3.16%"],["Old Teubner (19 lines)","19","4.78%","2.10%"],["*All, compact CRNN","1,954","7.50%","3.93%"]],
-    cap: "Example lines of the three Greek type families in Pogretra.",
-    score: "3.93%", label: "validation CER on unseen books (CRNN, 0.49 M parameters)",
-    text: "Trained in 14 minutes on one T4 GPU. Errors concentrate on line-initial characters and diacritics. The sealed test set (2,462 lines) is still to be run." },
-  { title: "Damage Segmentation",
-    lead: "Segment damaged areas pixel by pixel: material loss, peeling and cracks.",
-    data: "MuralDH (binary, 100 test images) · ARTeFACT (4 classes, 63 test images, 332 M pixels)",
-    head: ["Model (IoU %)", "Loss", "Peeling", "Crack", "Mean"],
-    rows: [["DINOv2-Small + linear","30.8","27.3","14.2","24.1"],["SegFormer-B2","50.0","25.9","8.2","28.0"],["*SegFormer-B5","49.9","34.7","17.8","34.1"]],
-    cap: "ARTeFACT examples: image, annotation and predictions of the three models.",
-    score: "34.1%", label: "mean damage IoU on ARTeFACT (SegFormer-B5)",
-    text: "Large material losses are found reliably (IoU ≈ 50%); thin cracks stay hard. A mural-trained model drops to 10.7% IoU on other media." },
-  { title: "Generative Restoration",
-    lead: "Fill the damaged regions of objects, statues and mosaics by learned image inpainting.",
-    data: "13,382 Met photos + Cleveland statues + Roman mosaic tiles · simulated damage masks",
-    head: ["Model", "Params", "LPIPS ↓", "PSNR", "SSIM"],
-    rows: [["Pix2Pix (best of 192 runs)","54.4 M","0.061","34.36 dB","0.957"],["LaMa*","29.4 M","0.279","16.89 dB","0.883"],["*Big-LaMa","51.0 M","0.033","35.41 dB","0.961"]],
-    cap: "The same damaged input restored by the three models, with zoom on the hole.",
-    score: "0.033", label: "LPIPS on the common benchmark (lower is better)",
-    text: "Fine-tuned Big-LaMa gives the most realistic fills and degrades least with 50% masked. Limits: blur in large holes; damage is simulated. <br>* Unreliable run." },
-  { title: "Structure-First Restoration",
-    lead: "Restore mosaics and sculptures: geometry decides what fills the gap, diffusion only blends the seams.",
-    data: "4 case studies: medallion mosaic, meander mosaic, headless statue, figurative mosaic",
-    head: ["Approach", "Structure prior", "Copy coverage", "Time"],
-    rows: [["FLUX.1-Fill alone (V0)","none","—","—"],["*Hybrid, medallion","mirror symmetry","100%","88.6 s"],["*Hybrid, meander","189 px period","100%","119.5 s"],["Headless statue","none (generative)","—","86.9 s"]],
-    cap: "Medallion mosaic: damaged, FLUX alone, mirror copy, seam band, final hybrid result.",
-    score: "100%", label: "of damaged pixels filled with real tesserae by the geometric step",
-    text: "Diffusion alone breaks the mosaic's geometry; the hybrid preserves it. Evaluation is qualitative, and generated figures must be labelled as conjectural." },
-  { title: "Fragment Reassembly",
-    lead: "Predict whether two fragments were adjacent, then recover their relative position and rotation.",
-    data: "Train: DAFNE frescoes + fractured Bardo mosaics · Test: unseen artworks + real Pompeii fragments (RePAIR)",
-    head: ["Method", "DAFNE AUC", "DAFNE top-3", "Pompeii AUC", "Pompeii top-3"],
-    rows: [["Appearance (Gradient Boosting)","0.827","36.6%","0.589","81.1%"],["Edge-to-edge matching","0.799","46.4%","0.592","84.0%"],["*Fusion of both","0.851","51.0%","0.611","84.8%"],["Chance","0.500","—","0.500","77.5%"]],
-    cap: "Most confident placements proposed on the unseen Neptune mosaic (40 pieces).",
-    score: "0.851", label: "AUC on whole DAFNE puzzles (true neighbour in top 3 for 51%)",
-    text: "Fusing appearance and geometry beats each branch. With fresh breaks, 92% of true neighbours rank first; real Pompeii plaster remains hard." }
-];
+    <p class="test" data-a>${o.test}</p></div>
+  <div class="pics ${o.look}" data-a>${o.pics}</div>
+  ${bars(o.charts)}` });
 
 const phase = (n, word, text, pic) => ({
   cls: "phase", name: word, behind: `<h2>${word}</h2>`,
@@ -269,7 +176,8 @@ power({ name: "Identify", tag: "Identify", title: "What is it?|Who made it?", lo
   lead: "One photo gives the type, the material and the civilisation of the object.",
   nums: [["90.3%", "right type of object, among 22"], ["85.4%", "right civilisation, among 10"]],
   value: "<b>For museums:</b> a first catalogue record, ready to be checked.",
-  more: [[1, "Object type: details"], [2, "Civilisation: details"]],
+  test: "Open museum photos: 10,951 for the type, 18,394 for the civilisation.",
+  charts: [["Type, accuracy", [["ResNet-50", 83.7], ["ConvNeXt-Tiny", 85.3], ["DINOv2-Large", 90.3, 1]]], ["Civilisation, accuracy", [["ConvNeXt-Large", 81.0], ["DINOv2 ViT-B/14", 84.1], ["Both together", 85.4, 1]]]],
   pics: ["greek", "roman", "andean", "egyptian"].map(n => `<div>${pic(n)}${pic(n + "2", n[0].toUpperCase() + n.slice(1))}</div>`).join("") + `<p>In colour: where the model looks to decide.</p>` }),
 
 /* the whole OCR part on one slide: numbers and lines come from the four notebooks */
@@ -283,7 +191,7 @@ power({ name: "Identify", tag: "Identify", title: "What is it?|Who made it?", lo
     ["Medieval Latin", "latin", "6.9%", "of characters wrong, on real manuscripts", '<p class="read">tensione: sacer locus construi ceptus est.</p>', "Read by ATHAR with no error."],
     ["Printed ancient Greek", "greekline", "3.9%", "of characters wrong, on books never seen", '<p class="read" lang="grc">πάντας ἀπολεῖν τοὺς</p>', "Line from the collection. Validation score."]]
     .map(([t, i, n, l, r, c]) => `<article data-a><p class="tag">${t}</p>${img("show/" + i)}${r}<p class="cap">${c}</p><div><strong data-count>${n}</strong><p>${l}</p></div></article>`).join("")}</div>
-  <div class="more" data-a><p><b>For researchers and archives:</b> pages they can search and copy.</p><button data-go="obj3">Hieroglyphs, Arabic, Latin: details</button><button data-go="obj4">Greek: details</button></div>` },
+  <div class="more" data-a><p><b>For researchers and archives:</b> pages they can search and copy.</p><span>Short hieroglyph lines: CRNN-CTC 4.1% errors, TrOCR 13.3%.</span></div>` },
 
 /* damage segmentation alone, with every score of its benchmark (IoU: overlap with the expert's map) */
 { cls: "power seg", name: "Damage segmentation", html: `
@@ -291,17 +199,17 @@ power({ name: "Identify", tag: "Identify", title: "What is it?|Who made it?", lo
     <p class="lead" data-a>SegFormer-B5 marks the damage on a photo, pixel by pixel.</p>
     <div class="nums"><p data-a><strong data-count>34.1%</strong>mean overlap with the expert's map (IoU), the best of three models</p></div>
     <p class="for" data-a><b>For conservators:</b> a map of what to check first.</p>
-    <div class="more" data-a><button data-go="obj5">Damage: details</button></div></div>
+    <p class="test" data-a>Tested on 63 images of the ARTeFACT dataset.</p></div>
   <div class="maps" data-a>${pic("seg-photo", "Photo")}${pic("seg-expert", "Expert's map")}${pic("seg-b5", "Our model")}</div>
   <p class="key" data-a><i style="background:#27ae60"></i>Peeling<i style="background:#00b8d8"></i>Cracks, missed here by the model</p>
-  <div class="charts">${[["SegFormer-B5, by damage", [["Material loss", 49.9, 1], ["Peeling", 34.7, 1], ["Cracks", 17.8, 1]]], ["Mean, by model", [["DINOv2-Small", 24.1], ["SegFormer-B2", 28.0], ["SegFormer-B5", 34.1, 1]]]]
-    .map(([t, r]) => `<section data-a><h3>${t}</h3>${r.map(([n, v, on]) => `<p class="${on ? "on" : ""}"><span>${n}</span><b>${v.toFixed(1)}%</b><u><s style="width:${v}%"></s></u></p>`).join("")}</section>`).join("")}</div>` },
+  ${bars([["SegFormer-B5, by damage", [["Material loss", 49.9, 1], ["Peeling", 34.7, 1], ["Cracks", 17.8, 1]]], ["Mean, by model", [["DINOv2-Small", 24.1], ["SegFormer-B2", 28.0], ["SegFormer-B5", 34.1, 1]]]])}` },
 
 power({ name: "Fragments", tag: "Fragment reassembly", title: "Match|the pieces.", look: "grid",
   lead: "ATHAR finds which fragments were side by side.",
   nums: [["51%", "true neighbour in the first 3 answers, on fresco puzzles"], ["92%", "true neighbour ranked first, when the breaks are fresh"]],
   value: "<b>For conservators:</b> the pieces to try together first.",
-  more: [[8, "Fragments: details"]],
+  test: "Harder on real Pompeii fragments: AUC 0.611.",
+  charts: [["Side by side or not, AUC", [["Edges only", 79.9, 0, "0.799"], ["Appearance only", 82.7, 0, "0.827"], ["Both together", 85.1, 1, "0.851"]]], ["In the first 3 answers", [["Appearance only", 36.6], ["Edges only", 46.4], ["Both together", 51.0, 1]]]],
   pics: pic("join1", "Two pieces matched") + pic("join2", "Two pieces matched") }),
 
 /* every method we tried, in order; each picture goes from the damage to what the model gave */
@@ -311,7 +219,7 @@ power({ name: "Fragments", tag: "Fragment reassembly", title: "Match|the pieces.
   ${[["gap", "pix2pix", "Pix2Pix", "0.061", "error (LPIPS)", "192 runs. The gap is filled, but blurry."], ["gap", "lama", "LaMa", "0.279", "error, unreliable run", "Trained from zero. The gap stays empty."], ["gap", "biglama", "Big-LaMa", "0.033", "error (LPIPS), the lowest", "Pre-trained, then tuned by us. Blurry in large gaps.", 1],
     ["hole", "flux", "FLUX alone", "—", "no score, judged by eye", "Sharp, but it invents a second medallion."], ["hole", "hybrid", "Geometry + FLUX", "100%", "of the gap filled", "Copies the mosaic's own pieces. FLUX only blends the edges.", 1]]
     .map(([a, b, t, n, u, d, ok], i) => `<article class="${ok ? "kept" : ""}" style="--i:${i}" data-a><div class="ba">${img("show/road-" + a)}${img("show/road-" + b, "after")}${ok ? "<em>Kept</em>" : ""}</div><b>${i + 1}. ${t}</b><strong>${n}</strong><span>${u}</span><p>${d}</p></article>`).join("")}</div>
-  <div class="more" data-a><p><b>Always labelled as an AI proposal.</b></p><button data-go="obj6">Objects: details</button><button data-go="obj7">Mosaics: details</button></div>` },
+  <div class="more" data-a><p><b>Always labelled as an AI proposal.</b></p><span>Big-LaMa is also the best in PSNR (35.4 dB) and SSIM (0.961).</span></div>` },
 
 /* 26 */ { cls: "results", name: "Results at a glance", html: `
   ${h("Results at a glance")}
