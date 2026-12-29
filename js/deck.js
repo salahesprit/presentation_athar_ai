@@ -9,7 +9,7 @@
   history.scrollRestoration = "manual";
 
   /* ---------- timeline: 1 unit = 90% of the window height ---------- */
-  const LONG = { cover: .5, phase: .8, prologue: 1.2, problem: 1, solution: 2.2, pipeline: 1.4, hannibal: 1.8, museum3d: 3.2, platform: 4.6, demo: 2.6, museum: .7, statue: 1.3, scripts: 1.9 };      // scenes that play while you scroll
+  const LONG = { cover: .5, phase: .8, prologue: 1.2, problem: 1, solution: 2.2, pipeline: 1.4, hannibal: 1.8, museum3d: 3.2, platform: 4.6, demo: 2.6, museum: .7, statue: 1.3, scripts: 1.9, road: 1.6 };      // scenes that play while you scroll
   let acc = 0;
   const S = SLIDES.map((d, i) => {
     const e = document.createElement("section"), kind = d.cls.split(" ").find(c => LONG[c]);

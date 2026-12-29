@@ -228,7 +228,25 @@ th{text-align:left;font-weight:500}table{border-collapse:collapse;width:100%;fon
 .pics img{display:block;width:100%;border-radius:14px}.pics figcaption{font-size:26px;margin-top:12px}
 .duo4{grid-template-columns:repeat(4,1fr);gap:18px}.duo4 figure+figure{margin-top:18px}.duo4>p{grid-column:1/-1}
 .grid{grid-template-columns:1fr 1fr}.grid img{height:350px;object-fit:cover}
-.restore{grid-template-columns:1fr 1fr}.restore img{height:300px;object-fit:cover}.restore figure:nth-child(n+3) img{object-fit:contain;background:#f8f7f6}
+
+/* damage segmentation */
+.maps{position:absolute;left:960px;right:110px;top:112px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.maps img{width:100%;height:270px;object-fit:cover;border-radius:14px}.maps figcaption{font-size:26px;margin-top:12px}
+.key{position:absolute;left:960px;top:458px;font-size:24px;color:var(--soft);display:flex;align-items:center}.key i{width:22px;height:22px;border-radius:6px;margin-right:10px}.key i+i,.key i:nth-of-type(2){margin-left:30px}
+.charts{position:absolute;left:960px;right:110px;top:560px;display:grid;grid-template-columns:1fr 1fr;gap:50px}.charts h3{font-size:36px;margin-bottom:10px;white-space:nowrap}
+.charts p{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:28px;margin-top:20px;color:var(--soft)}.charts b{font-variant-numeric:tabular-nums}.charts .on b{color:var(--gold)}
+.charts u{width:100%;height:14px;border-radius:8px;background:#2a170c14;margin-top:10px;overflow:hidden;text-decoration:none}.charts s{display:block;height:100%;border-radius:8px;background:#b3a08d;transform-origin:0 0}.charts .on s{background:var(--gold)}
+.seg.now s{animation:grow 1.2s .8s var(--ease) backwards}@keyframes grow{from{transform:scaleX(0)}}
+
+/* the road to our restoration method */
+.road .in{padding-top:56px}.road h2{font-size:84px;margin-top:4px}.road .tag{color:var(--gold)}
+.tries{display:grid;grid-template-columns:repeat(3,1fr) repeat(2,1.12fr);column-gap:22px;margin-top:30px}
+.tries h3{grid-column:span 3;font-size:36px;color:var(--soft);padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid var(--line)}.tries h3+h3{grid-column:span 2}
+.ba{position:relative;height:300px;border-radius:14px;overflow:hidden}.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba em{position:absolute;left:14px;top:14px;padding:5px 18px;border-radius:30px;background:var(--gold);color:#fffbf4;font-size:24px;font-weight:600}.kept .ba{box-shadow:0 0 0 4px var(--gold)}
+.road.now .after{animation:mend 1.3s calc(.9s + var(--i)*.55s) ease-in-out backwards}@keyframes mend{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.tries article b{display:block;font:500 38px/1.1 var(--serif);margin-top:24px;white-space:nowrap}.tries strong{display:block;font-size:76px;line-height:1.1;letter-spacing:-.04em;color:var(--soft);margin-top:8px}.kept strong{color:var(--gold)}
+.tries span{font-size:24px;color:var(--soft)}.tries article p{font-size:27px;line-height:1.35;margin-top:14px}
+.road .more{position:absolute;left:110px;right:110px;bottom:48px;margin:0;align-items:center;font-size:28px}.road .more p{margin-right:auto}.road .more b{color:var(--gold)}
 
 /* the four scripts */
 .scripts .in{padding-top:56px}.scripts h2{font-size:80px}

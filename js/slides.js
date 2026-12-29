@@ -283,19 +283,33 @@ power({ name: "Identify", tag: "Identify", title: "What is it?|Who made it?", lo
     .map(([t, i, n, l, r, c]) => `<article data-a><p class="tag">${t}</p>${img("show/" + i)}${r}<p class="cap">${c}</p><div><strong data-count>${n}</strong><p>${l}</p></div></article>`).join("")}</div>
   <div class="more" data-a><p><b>For researchers and archives:</b> pages they can search and copy.</p><button data-go="obj3">Hieroglyphs, Arabic, Latin: details</button><button data-go="obj4">Greek: details</button></div>` },
 
-power({ name: "Analyse", tag: "Analyse", title: "Find the damage.|Match the pieces.", look: "grid",
-  lead: "ATHAR maps the damaged areas and finds which fragments were side by side.",
-  nums: [["51%", "true neighbour in the first 3 answers, on fresco puzzles"], ["34.1%", "mean overlap with expert damage maps: cracks stay hard"]],
-  value: "<b>For conservators:</b> a map of what to check first.",
-  more: [[5, "Damage: details"], [8, "Fragments: details"]],
-  pics: pic("photo", "Photo") + pic("damage", "Peeling found by the model, in green") + pic("join1", "Two pieces matched") + pic("join2", "Two pieces matched") }),
+/* damage segmentation alone, with every score of its benchmark (IoU: overlap with the expert's map) */
+{ cls: "power seg", name: "Damage segmentation", html: `
+  <div class="text"><p class="tag" data-a>Damage segmentation</p>${h("Where is it|damaged?")}
+    <p class="lead" data-a>SegFormer-B5 marks the damage on a photo, pixel by pixel.</p>
+    <div class="nums"><p data-a><strong data-count>34.1%</strong>mean overlap with the expert's map (IoU), the best of three models</p></div>
+    <p class="for" data-a><b>For conservators:</b> a map of what to check first.</p>
+    <div class="more" data-a><button data-go="obj5">Damage: details</button></div></div>
+  <div class="maps" data-a>${pic("seg-photo", "Photo")}${pic("seg-expert", "Expert's map")}${pic("seg-b5", "Our model")}</div>
+  <p class="key" data-a><i style="background:#27ae60"></i>Peeling<i style="background:#00b8d8"></i>Cracks, missed here by the model</p>
+  <div class="charts">${[["SegFormer-B5, by damage", [["Material loss", 49.9, 1], ["Peeling", 34.7, 1], ["Cracks", 17.8, 1]]], ["Mean, by model", [["DINOv2-Small", 24.1], ["SegFormer-B2", 28.0], ["SegFormer-B5", 34.1, 1]]]]
+    .map(([t, r]) => `<section data-a><h3>${t}</h3>${r.map(([n, v, on]) => `<p class="${on ? "on" : ""}"><span>${n}</span><b>${v.toFixed(1)}%</b><u><s style="width:${v}%"></s></u></p>`).join("")}</section>`).join("")}</div>` },
 
-power({ name: "Restore", tag: "Restore", title: "See it whole|again", look: "restore",
-  lead: "For mosaics, geometry finds the missing pattern and AI only blends the edges. For objects, AI fills the gap.",
-  nums: [["100%", "of the hole filled with the mosaic's own pieces"], ["4", "mosaics and statues studied"]],
-  value: "<b>For visitors:</b> the object as it may have looked, always labelled as an AI proposal.",
-  more: [[7, "Mosaics: details"], [6, "Objects: details"]],
-  pics: pic("mosaic1", "Damaged mosaic") + pic("mosaic2", "Our proposal") + pic("bone1", "Missing part, in blue") + pic("bone2", "Our proposal") }),
+power({ name: "Fragments", tag: "Fragment reassembly", title: "Match|the pieces.", look: "grid",
+  lead: "ATHAR finds which fragments were side by side.",
+  nums: [["51%", "true neighbour in the first 3 answers, on fresco puzzles"], ["92%", "true neighbour ranked first, when the breaks are fresh"]],
+  value: "<b>For conservators:</b> the pieces to try together first.",
+  more: [[8, "Fragments: details"]],
+  pics: pic("join1", "Two pieces matched") + pic("join2", "Two pieces matched") }),
+
+/* every method we tried, in order; each picture goes from the damage to what the model gave */
+{ cls: "road", name: "Restore", html: `
+  <p class="tag" data-a>Restore</p>${h("Five tries to see it whole")}
+  <div class="tries"><h3 data-a>Small gaps, in objects</h3><h3 data-a>Large gaps, in mosaics</h3>
+  ${[["gap", "pix2pix", "Pix2Pix", "0.061", "error (LPIPS)", "192 runs. The gap is filled, but blurry."], ["gap", "lama", "LaMa", "0.279", "error, unreliable run", "Trained from zero. The gap stays empty."], ["gap", "biglama", "Big-LaMa", "0.033", "error (LPIPS), the lowest", "Pre-trained, then tuned by us. Blurry in large gaps.", 1],
+    ["hole", "flux", "FLUX alone", "—", "no score, judged by eye", "Sharp, but it invents a second medallion."], ["hole", "hybrid", "Geometry + FLUX", "100%", "of the gap filled", "Copies the mosaic's own pieces. FLUX only blends the edges.", 1]]
+    .map(([a, b, t, n, u, d, ok], i) => `<article class="${ok ? "kept" : ""}" style="--i:${i}" data-a><div class="ba">${img("show/road-" + a)}${img("show/road-" + b, "after")}${ok ? "<em>Kept</em>" : ""}</div><b>${i + 1}. ${t}</b><strong>${n}</strong><span>${u}</span><p>${d}</p></article>`).join("")}</div>
+  <div class="more" data-a><p><b>Always labelled as an AI proposal.</b></p><button data-go="obj6">Objects: details</button><button data-go="obj7">Mosaics: details</button></div>` },
 
 /* 26 */ { cls: "results", name: "Results at a glance", html: `
   ${h("Results at a glance")}
