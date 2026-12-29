@@ -36,13 +36,13 @@ const QUESTIONS = ["What is it?", "How old is it?", "Is something written on it?
 const vision = (at, shot, tag, title, text, ask, answer) => ({ cls: "museum vision" + (at === "class" ? " side" : ""), name: tag, at, solo: true, html: `${img(shot, "flat bg")}
   <div class="text"><p class="tag" data-a>${tag}</p>${h(title)}<p class="lead" data-a>${text}</p><div class="talk"><p class="q1" data-a>${ask}</p><p class="a1" data-a>${answer}</p></div></div>` });
 
-/* ---------- slides 18 to 25: the eight objectives ---------- */
+/* ---------- benchmark sheets of the eight models: a click on a result opens them, the PDF has them at the end ---------- */
 const objective = (n, o) => ({
   cls: "obj " + (n < 5 ? "understand" : "preserve"),
   name: o.title,
   html: `
   <header>
-    <div class="where" data-a><span>Objective ${n} of 8</span><b>${n < 5 ? "Understand" : "Preserve"}</b>
+    <div class="where" data-a><span>Model ${n} of 8</span><b>${n < 5 ? "Understand" : "Preserve"}</b>
       <span class="ticks">${[1,2,3,4,5,6,7,8].map(i => `<i class="${i === n ? "on" : ""} ${i < 5 ? "u" : "p"}"></i>`).join("")}</span></div>
     ${h(o.title)}
     <p class="lead" data-a>${o.lead}</p>
@@ -65,6 +65,16 @@ const objective = (n, o) => ({
   </footer>`
 });
 
+/* one family of models, told simply: what it does, how well, who it helps */
+const pic = (n, t = "") => `<figure>${img("show/" + n)}${t ? `<figcaption>${t}</figcaption>` : ""}</figure>`;
+const power = o => ({ cls: "power", name: o.name, html: `
+  <div class="text"><p class="tag" data-a>${o.tag}</p>${h(o.title)}
+    <p class="lead" data-a>${o.lead}</p>
+    <div class="nums">${o.nums.map(([n, t]) => `<p data-a><strong data-count>${n}</strong>${t}</p>`).join("")}</div>
+    <p class="for" data-a>${o.value}</p>
+    <div class="more" data-a>${o.more.map(([n, t]) => `<button data-go="obj${n}">${t}</button>`).join("")}</div></div>
+  <div class="pics ${o.look}" data-a>${o.pics}</div>` });
+
 const OBJ = [
   { title: "Artifact Type Classification",
     lead: "Predict the family (6), sub-family (22) and material (9) of an artifact from one photograph.",
@@ -83,13 +93,13 @@ const OBJ = [
     score: "85.4%", label: "test accuracy (macro-F1 0.848, top-3 accuracy 95.0%)",
     text: "More data alone gave a small, non-significant gain; the ensemble is significantly better (p = 0.049). Close civilisations (Islamic / Byzantine) remain confused." },
   { title: "Ancient Text Recognition",
-    lead: "Read Egyptian hieroglyphs and medieval Latin manuscripts, then transliterate and translate them.",
-    data: "Synthetic hieroglyph words and lines · CATMuS Medieval: 30,000 real Latin lines (7th–16th c.)",
-    head: ["Model", "Test set", "Error rate", "Exact"],
-    rows: [["*CRNN-CTC","Hieroglyph words","0.71%","98.0%"],["*CRNN-CTC","Hieroglyph lines","3.17%","73.6%"],["TrOCR-small","Hieroglyph words","13.9%","66.9%"],["TrOCR-small","Hieroglyph lines","27.6%","28.3%"],["CRNN-CTC (7.8 M)","Medieval Latin","CER 6.94%","WER 31.5%"]],
+    lead: "Read Egyptian hieroglyphs, Arabic handwriting and medieval Latin manuscripts, line by line.",
+    data: "Hieroglyphs: 23,150 synthetic images · Arabic: Muharaf, 24,494 real lines (19th–21st c., non-commercial licence) · Latin: CATMuS, 30,000 real training lines",
+    head: ["Model", "Test set", "Error rate", "Also"],
+    rows: [["*CRNN-CTC","Hieroglyph words","0.62%","98.2% exact"],["*CRNN-CTC","Hieroglyph lines","3.17%","73.1% exact"],["CRNN-CTC","187 short lines","4.10%","79.1% exact"],["TrOCR-small","187 short lines","13.32%","51.9% exact"],["*CRNN-CTC","Arabic handwriting","CER 14.23%","WER 42.9%"],["TrOCR Arabic","Arabic handwriting","CER 15.67%","WER 35.5%"],["*CRNN-CTC","Medieval Latin","CER 6.94%","WER 31.5%"]],
     cap: "Medieval Latin test lines with ground truth and prediction.",
-    score: "0.71%", label: "error rate on hieroglyph words (Latin CER 6.94%)",
-    text: "CRNN-CTC is far ahead of TrOCR-small. Latin errors go from 1.3% (early prints) to 10.0% (cursive). Hieroglyph data are still synthetic." },
+    score: "0.62%", label: "error on hieroglyph words (Latin CER 6.94%, Arabic 14.23%)",
+    text: "CRNN-CTC beats TrOCR on hieroglyphs. On Arabic it makes fewer character errors, but TrOCR gets more whole words right. Hieroglyph images are synthetic and the test words also appear in training." },
   { title: "Polytonic Greek OCR",
     lead: "Read printed polytonic Greek, with its accents and breathings, from 18th–20th-century editions.",
     data: "Pogretra v1.0 · 23,194 curated lines · split by book group: no book shared between sets",
@@ -236,33 +246,66 @@ const SLIDES = [
   <blockquote data-a id="reply">“A bull buried like a king: here is Apis, god of Memphis.”</blockquote>${visitButton}</div>` },
 
 /* 15 */ { cls: "goals", name: "Objectives", html: `
-  ${h("Objectives of our solution")}
-  ${[["Understand the object","u",[["Artifact Type","Family, sub-family and material","Macro-F1"],["Civilisation","One of 10 civilisations","Accuracy, macro-F1"],["Text Recognition","Hieroglyphs &amp; medieval Latin","Error rate, CER"],["Greek OCR","Printed ancient Greek editions","CER"]]],["Preserve the object","p",[["Damage Segmentation","Material loss, peeling, cracks","IoU, Dice"],["Generative Restoration","Learned inpainting","LPIPS, PSNR, SSIM"],["Virtual Restoration","Geometry first, diffusion second","Coverage, visual check"],["Fragment Reassembly","Find which pieces touched","AUC, Top-k"]]]]
+  ${h("Eight models, eight questions")}
+  ${[["Understand the object","u",[["Artifact Type","Family, sub-family and material","What is it?"],["Civilisation","One of 10 civilisations","Who made it?"],["Text Recognition","Hieroglyphs, Arabic, Latin","What does it say?"],["Greek OCR","Printed ancient Greek editions","What does the book say?"]]],["Preserve the object","p",[["Damage Segmentation","Material loss, peeling, cracks","Where is it damaged?"],["Generative Restoration","Fills the missing parts","How did it look?"],["Virtual Restoration","Mosaics, rebuilt by their geometry","What was the pattern?"],["Fragment Reassembly","Finds which pieces touched","Do they fit together?"]]]]
     .map(([t,c,l], k) => `<section class="${c}"><h3 data-a>${t}</h3><div>${l.map(([a,b,m], i) => `<button data-a data-go="obj${k * 4 + i + 1}"><i>${k * 4 + i + 1}</i><b>${a}</b><span>${b}</span><em>${m}</em></button>`).join("")}</div></section>`).join("")}` },
 
 /* 16 */ { cls: "pipeline", name: "Architecture", html: `
   ${h("From image to intelligence")}
   <div class="steps">${[["Capture","A simple photo",'<svg viewBox="0 0 300 420"><path d="M40 90V50h40M220 50h40v40M260 330v40h-40M80 370H40v-40"/></svg>'],
     ["Identify","Type, material, period, civilisation",'<svg viewBox="0 0 300 420"><rect x="28" y="24" width="244" height="372" rx="10"/><path d="M28 24h90v0" /><circle cx="150" cy="190" r="7" class="f"/><circle cx="60" cy="90" r="7" class="f"/><circle cx="150" cy="370" r="7" class="f"/></svg>'],
-    ["Read","Hieroglyphs, Latin and Greek texts",'<div class="scan"></div>'],
+    ["Read","Hieroglyphs, Arabic, Latin, Greek",'<div class="scan"></div>'],
     ["Analyse","Damage, restoration, fragments",'<svg viewBox="0 0 300 420"><path class="crack" d="M108 70l22 44-16 38 34 40-10 46 30 34-14 50 20 44"/><path class="crack" d="M148 192l48-18 26 20M168 272l-46 20-20 34"/></svg>'],
     ["Explain","Hannibal tells the story in your language",`<div class="wave big">${"<i></i>".repeat(9)}</div>`]]
     .map(([t,d,o], i) => `<article class="s${i}" data-a><div class="pic">${img("vase")}${o}</div><b>${t}</b><p>${d}</p></article>`).join("")}</div>
   <p class="punch" data-a>Not just recognition. Understanding.</p>` },
 
-/* 17 */ { cls: "method", name: "Evaluation", html: `
-  ${h("Evaluation methodology &amp; metrics")}
-  <ol>${[["Data","Open collections: The Met, Cleveland, Wikimedia, DAFNE, RePAIR, CATMuS, Pogretra, MuralDH, ARTeFACT."],["Leakage-free split","Split by object, artwork or book; duplicates removed by perceptual hashing."],["Benchmark","2 to 7 models per task: pre-trained backbones vs CNNs or from-scratch baselines, chosen on validation."],["Evaluate","Task-specific metrics on held-out test sets, significance tests where possible, visual checks."]].map(([t,d]) => `<li data-a><b>${t}</b><p>${d}</p></li>`).join("")}</ol>
-  <table data-a><thead><tr><th>Task</th><th>Metrics</th></tr></thead><tbody>${[["Artifact Type","Macro-F1, accuracy, calibration (ECE)"],["Civilisation","Accuracy, macro-F1, top-3"],["Text Recognition","Error rate, CER, WER"],["Greek OCR","CER per type family"],["Damage Segmentation","IoU, Dice per damage class"],["Generative Restoration","LPIPS, PSNR, SSIM"],["Virtual Restoration","Copy coverage, time, visual check"],["Fragment Reassembly","AUC, Top-k neighbour rate"]].map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</tbody></table>` },
+/* how we tested */ { cls: "learned", name: "Evaluation", html: `
+  ${h("Tested before we trust it")}
+  <div class="four">${[["Real collections","Open data from The Met, Cleveland, Wikimedia and six research datasets."],["Separate tests","Split by object, artwork or book. Duplicate photos are removed."],["A fair contest","2 to 7 models compete on each task. The best on validation is kept."],["Honest scores","Each task has its own measure, and we say where the model still fails."]]
+    .map(([t,d]) => `<article data-a><b>${t}</b><p>${d}</p></article>`).join("")}</div>
+  <p class="punch" data-a>If a model is not sure, ATHAR says so.</p>` },
 
-/* 18-25 */ ...OBJ.map((o, i) => objective(i + 1, o)),
+power({ name: "Identify", tag: "Identify", title: "What is it?|Who made it?", look: "duo4",
+  lead: "One photo gives the type, the material and the civilisation of the object.",
+  nums: [["90.3%", "right type of object, among 22"], ["85.4%", "right civilisation, among 10"]],
+  value: "<b>For museums:</b> a first catalogue record, ready to be checked.",
+  more: [[1, "Object type: details"], [2, "Civilisation: details"]],
+  pics: ["greek", "roman", "andean", "egyptian"].map(n => `<div>${pic(n)}${pic(n + "2", n[0].toUpperCase() + n.slice(1))}</div>`).join("") + `<p>In colour: where the model looks to decide.</p>` }),
+
+/* the whole OCR part on one slide: numbers and lines come from the four notebooks */
+{ cls: "scripts", name: "Four scripts", html: `
+  ${h("One reader, four scripts")}
+  <div class="egypt"><div data-a>${img("show/hiero", "", "A line of coloured hieroglyphs")}</div>
+  ${[[2.2, 12.2, "jn"], [17.8, 7.6, "jw"], [28.4, 17.2, "pꜣ"], [49, 12.8, "pr"], [65, 28.8, "sspd"]].map(([x, w, t]) => `<div class="word" style="left:${x}%;width:${w}%" data-a><i></i><b>${t}</b></div>`).join("")}</div>
+  <div class="egypttext"><p class="tag" data-a>Egyptian hieroglyphs</p><strong data-count data-a>3.2%</strong><p data-a>error on full lines. 98.2% of single words are read with no error.</p></div>
+  <p class="mean" data-a>“Is this house equipped?” <span>Synthetic images. The translation comes from the text corpus.</span></p>
+  <div class="three">${[["Arabic handwriting", "arabic", "14.2%", "of characters wrong, on real archive pages", '<p class="read" lang="ar" dir="rtl">بمهمات دقيقة كان لا بد من تكليفه اياها امام توالي الامداث</p>', "Read by ATHAR: one letter is wrong."],
+    ["Medieval Latin", "latin", "6.9%", "of characters wrong, on real manuscripts", '<p class="read">tensione: sacer locus construi ceptus est.</p>', "Read by ATHAR with no error."],
+    ["Printed ancient Greek", "greekline", "3.9%", "of characters wrong, on books never seen", '<p class="read" lang="grc">πάντας ἀπολεῖν τοὺς</p>', "Line from the collection. Validation score."]]
+    .map(([t, i, n, l, r, c]) => `<article data-a><p class="tag">${t}</p>${img("show/" + i)}${r}<p class="cap">${c}</p><div><strong data-count>${n}</strong><p>${l}</p></div></article>`).join("")}</div>
+  <div class="more" data-a><p><b>For researchers and archives:</b> pages they can search and copy.</p><button data-go="obj3">Hieroglyphs, Arabic, Latin: details</button><button data-go="obj4">Greek: details</button></div>` },
+
+power({ name: "Analyse", tag: "Analyse", title: "Find the damage.|Match the pieces.", look: "grid",
+  lead: "ATHAR maps the damaged areas and finds which fragments were side by side.",
+  nums: [["51%", "true neighbour in the first 3 answers, on fresco puzzles"], ["34.1%", "mean overlap with expert damage maps: cracks stay hard"]],
+  value: "<b>For conservators:</b> a map of what to check first.",
+  more: [[5, "Damage: details"], [8, "Fragments: details"]],
+  pics: pic("photo", "Photo") + pic("damage", "Peeling found by the model, in green") + pic("join1", "Two pieces matched") + pic("join2", "Two pieces matched") }),
+
+power({ name: "Restore", tag: "Restore", title: "See it whole|again", look: "restore",
+  lead: "For mosaics, geometry finds the missing pattern and AI only blends the edges. For objects, AI fills the gap.",
+  nums: [["100%", "of the hole filled with the mosaic's own pieces"], ["4", "mosaics and statues studied"]],
+  value: "<b>For visitors:</b> the object as it may have looked, always labelled as an AI proposal.",
+  more: [[7, "Mosaics: details"], [6, "Objects: details"]],
+  pics: pic("mosaic1", "Damaged mosaic") + pic("mosaic2", "Our proposal") + pic("bone1", "Missing part, in blue") + pic("bone2", "Our proposal") }),
 
 /* 26 */ { cls: "results", name: "Results at a glance", html: `
   ${h("Results at a glance")}
-  <div class="board">${[["Artifact Type","DINOv2-Large (frozen)","Macro-F1, 22 classes","0.884"],["Civilisation","ConvNeXt-L + DINOv2","Accuracy, 10 classes","85.4%"],["Text Recognition","CRNN-CTC","Hieroglyph / Latin error","0.71% <small>/ 6.94%</small>"],["Greek OCR","Compact CRNN-CTC","Validation CER","3.93%"],["Damage Segmentation","SegFormer-B5","Mean damage IoU","34.1%"],["Generative Restoration","Big-LaMa fine-tuned","LPIPS (lower = better)","0.033"],["Virtual Restoration","Geometry + FLUX.1-Fill","Copy coverage","100%"],["Fragment Reassembly","Appearance + edge fusion","AUC (DAFNE)","0.851"]]
+  <div class="board">${[["Artifact Type","DINOv2-Large (frozen)","Macro-F1, 22 classes","0.884"],["Civilisation","ConvNeXt-L + DINOv2","Accuracy, 10 classes","85.4%"],["Text Recognition","CRNN-CTC","Error, hieroglyph words","0.62%"],["Greek OCR","Compact CRNN-CTC","Validation CER","3.93%"],["Damage Segmentation","SegFormer-B5","Mean damage IoU","34.1%"],["Generative Restoration","Big-LaMa fine-tuned","LPIPS (lower = better)","0.033"],["Virtual Restoration","Geometry + FLUX.1-Fill","Copy coverage","100%"],["Fragment Reassembly","Appearance + edge fusion","AUC (DAFNE)","0.851"]]
     .map(([a,m,k,s], i) => `<button class="${i < 4 ? "u" : "p"}" data-go="obj${i + 1}" data-a><b>${a}</b><strong>${s}</strong><span>${k}</span><em>${m}</em></button>`).join("")}</div>
   <h3 data-a>Key takeaways</h3>
-  <div class="take">${["Pre-trained foundation models (DINOv2, SegFormer, Big-LaMa) win in every module.","Recognition is strong; thin cracks and real fragments remain the hardest.","Every module measures its limits: leakage-free splits, calibration, uncertainty."].map(t => `<p data-a>${t}</p>`).join("")}</div>` },
+  <div class="take">${["Pre-trained models win on photos. Small models we trained ourselves win on ancient texts.","Recognition is strong; thin cracks and real fragments remain the hardest.","Every module measures its limits: leakage-free splits, calibration, uncertainty."].map(t => `<p data-a>${t}</p>`).join("")}</div>` },
 
 /* the real website: each page comes close, then takes its place on the wall */
 { cls: "platform", name: "The live platform", html: `
@@ -276,6 +319,12 @@ const SLIDES = [
   ${MEDIA.demoVideo ? `<div class="screen"><video src="${MEDIA.demoVideo}" controls playsinline preload="metadata"></video></div>` : `
   <ol class="live">${["Object type","Era &amp; culture","Inscriptions","Symbols","Condition &amp; damage","Reconstruction"].map((t, i) => `<li data-step><i>${i + 1}</i>${t}</li>`).join("")}</ol>
   <div class="device"><div class="lid">${[1,2,3,4,5,6].map(i => `<img data-shot src="${A}site/k${i}.webp" alt="ATHAR analysis of a Greek lekythos, step ${i}">`).join("")}</div><div class="deck"></div></div>`}` },
+
+{ cls: "users offers", name: "Our offer", html: `
+  ${h("One engine, three offers")}
+  <div class="trio">${[["user","Visitors","A guide in your pocket.",["Take a photo, hear the story","Four languages, day and night"]],["museum","Museums &amp; sites","A guide beside every object.",["First catalogue records and damage maps","A virtual museum open to the world"]],["lens","Schools","A history class you can talk to.",["Hannibal answers the students","Visit the collection from the classroom"]]]
+    .map(([i,t,q,l]) => `<article data-a><header>${ic(i)}<b>${t}</b></header><blockquote>${q}</blockquote><ul>${l.map(x => `<li>${x}</li>`).join("")}</ul></article>`).join("")}</div>
+  <p class="punch" data-a>Proposed model: free for visitors, subscription for museums and schools.</p>` },
 
 /* 28 */ { cls: "sdg", name: "SDGs", html: `
   ${h("Our contribution to the SDGs")}

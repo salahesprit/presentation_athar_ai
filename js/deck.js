@@ -9,7 +9,7 @@
   history.scrollRestoration = "manual";
 
   /* ---------- timeline: 1 unit = 90% of the window height ---------- */
-  const LONG = { cover: .5, phase: .8, prologue: 1.2, problem: 1, solution: 2.2, pipeline: 1.4, hannibal: 1.8, museum3d: 3.2, platform: 4.6, demo: 2.6, museum: .7, statue: 1.3 };      // scenes that play while you scroll
+  const LONG = { cover: .5, phase: .8, prologue: 1.2, problem: 1, solution: 2.2, pipeline: 1.4, hannibal: 1.8, museum3d: 3.2, platform: 4.6, demo: 2.6, museum: .7, statue: 1.3, scripts: 1.9 };      // scenes that play while you scroll
   let acc = 0;
   const S = SLIDES.map((d, i) => {
     const e = document.createElement("section"), kind = d.cls.split(" ").find(c => LONG[c]);
@@ -288,6 +288,12 @@
     if (on) { settle(); exact(); S[cur].e.scrollIntoView({ block: "center" }); } else go(n, true);
   }
 
+  /* benchmark sheets */
+  const details = $("#details"), sheets = OBJ.map((o, i) => { const d = objective(i + 1, o), e = document.createElement("section"); e.className = "slide " + d.cls; e.setAttribute("aria-label", d.name); e.innerHTML = `<div class="in">${d.html}</div>`; details.querySelector(".stage").append(e); return e; });
+  let open = -1;
+  function sheet(n) { open = n; details.classList.toggle("on", n >= 0); stage.inert = n >= 0; sheets.forEach((e, i) => e.classList.toggle("now", i === n)); }
+  details.onclick = e => { const z = e.target.closest(".zoomable"); if (z) { zoom.firstElementChild.src = z.firstElementChild.src; zoom.hidden = false; } else if (!e.target.closest(".in") || e.target.closest(".close")) sheet(-1); };
+
   const zoom = $("#zoom"), closeZoom = () => zoom.hidden = true;
   zoom.onclick = closeZoom;
   stage.addEventListener("click", e => {
@@ -296,7 +302,7 @@
     if (z) { zoom.firstElementChild.src = z.firstElementChild.src; zoom.hidden = false; }
     if (e.target.closest("[data-visit]")) visit(true);
     const k = e.target.closest("[data-ask]"); if (k && V) { const t = MUSEUM.objects[S[cur].d.at].says[k.dataset.ask]; $("#reply").textContent = `“${t}”`; speak(t); }
-    if (b) { const g = b.dataset.go; go(g.startsWith("obj") ? S.findIndex(o => o.obj) + +g.slice(3) - 1 : g - 1); }
+    if (b) { const g = b.dataset.go; if (g.startsWith("obj")) sheet(g.slice(3) - 1); else go(g - 1); }
   });
   const full = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.();
   $("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1);
@@ -305,6 +311,7 @@
   addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (!zoom.hidden) { closeZoom(); e.preventDefault(); return; }
+    if (open >= 0) { const d = ["ArrowRight", "ArrowDown", "PageDown"].includes(e.key) ? 1 : ["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key) ? -1 : 0; if (d) sheet(clamp(open + d, 0, 7)); else if (e.key === "Escape") sheet(-1); else if (e.key !== "Tab" && !(e.key === "Enter" || e.key === " ")) return; if (d || e.key === "Escape") e.preventDefault(); return; }
     const k = e.key;
     if (k === "Escape" && overview) return setOverview(false);
     if (k === "o" || k === "O") return setOverview(!overview);
