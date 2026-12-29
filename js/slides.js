@@ -107,13 +107,10 @@ const SLIDES = [
     .map(r => `<tr><th>${r[0]}</th>${r.slice(1).map(mark).join("")}</tr>`).join("")}</tbody></table>
   <p class="punch" data-a>Generic tools recognise. Guides explain. ATHAR does both, and helps experts preserve.</p>` },
 
-/* 12 */ { cls: "learned data4", name: "What we learned", html: `
+/* 12 */ { cls: "learned", name: "What we learned", html: `
   ${h("What we learned")}
-  <div class="four">${[["No specialised tool","Generic tools recognise objects but know little about heritage, and rarely explain."],["Objects are damaged","Worn, cracked or fragmented objects: recognition alone is not enough."],["Data is scattered","Open museum datasets exist but are mostly non-Tunisian: transfer learning and enrichment are needed."],["AI can invent history","Generative models produce plausible but false details: trust mechanisms are required."]]
+  <div class="four">${[["Real museum data","Collections of Cleveland, the Met, the Louvre and the Bardo, gathered through their APIs."],["Objects are damaged","Worn, cracked or fragmented objects: recognition alone is not enough."],["Data is scattered","Open museum datasets exist but are mostly non-Tunisian: transfer learning and enrichment are needed."],["AI can invent history","Generative models produce plausible but false details: trust mechanisms are required."]]
     .map(([t,d]) => `<article data-a><b>${t}</b><p>${d}</p></article>`).join("")}</div>
-  <h3 data-a>Our data: real museum collections, gathered through their APIs</h3>
-  <div class="sources">${[["Cleveland Museum of Art", "Object photos and 3D scans"], ["The Met, New York", "Photos for type, civilisation and restoration"], ["Louvre, Paris", "Masterpieces of our online collection"], ["Bardo, Tunis", "Mosaics for restoration and fragments"]]
-    .map(([t,d]) => `<div data-a><b>${t}</b><p>${d}</p></div>`).join("")}</div>
   <p class="punch" data-a>Our conclusion: a specialised, complete and trustworthy AI is needed.</p>` },
 
 /* 13 */ phase(3, "Act", "Objectives, benchmarking, evaluation, results, demo and SDGs.", "act"),

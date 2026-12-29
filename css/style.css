@@ -125,9 +125,6 @@ th{text-align:left;font-weight:500}table{border-collapse:collapse;width:100%;fon
 .four article{padding:46px 40px;height:520px;display:flex;flex-direction:column;justify-content:space-between}
 .four b{font:500 54px/1.1 var(--serif);letter-spacing:-.015em}.four p{font-size:29px;line-height:1.4;color:var(--soft)}
 .learned .punch{position:absolute;bottom:104px;color:var(--gold)}
-.data4 .in{padding-top:70px}.data4 h2{font-size:84px}.data4 .four{margin-top:40px}.data4 .four article{height:318px;padding:32px 34px}.data4 .four b{font-size:42px}.data4 .four p{font-size:26px;line-height:1.35}
-.data4 h3{margin-top:50px;color:var(--gold)}.data4 .punch{bottom:70px;font-size:42px}
-.sources{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:24px}.sources div{border-top:3px solid var(--gold);padding-top:20px}.sources b{font-size:33px;line-height:1.2}.sources p{font-size:27px;line-height:1.35;color:var(--soft);margin-top:8px}
 
 /* 14 */
 .vessel{position:absolute;right:0;top:0;height:1080px;width:800px;object-fit:cover}
