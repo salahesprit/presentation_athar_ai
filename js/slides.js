@@ -208,8 +208,8 @@ power({ name: "Civilisation", tag: "Civilisation", title: "Who|made it?", look: 
     <div class="nums"><p data-a><strong data-count>34.1%</strong>mean overlap with the expert's map (IoU), the best of three models</p></div>
     <p class="for" data-a><b>For conservators:</b> a map of what to check first.</p>
     <p class="test" data-a>Tested on 63 images of the ARTeFACT dataset.</p></div>
-  <div class="maps" data-a>${pic("seg-photo", "Photo")}${pic("seg-expert", "Expert's map")}${pic("seg-b5", "Our model")}</div>
-  <p class="key" data-a><i style="background:#27ae60"></i>Peeling<i style="background:#00b8d8"></i>Cracks, missed here by the model</p>
+  <div class="maps" data-a>${pic("seg-wall", "Photo")}${pic("seg-wall-expert", "Expert's map")}</div>
+  <p class="key" data-a><i style="background:#27ae60"></i>Peeling, marked by an expert (ARTeFACT dataset)</p>
   ${bars([["SegFormer-B5, by damage", [["Material loss", 49.9, 1], ["Peeling", 34.7, 1], ["Cracks", 17.8, 1]]], ["Mean, by model", [["DINOv2-Small", 24.1], ["SegFormer-B2", 28.0], ["SegFormer-B5", 34.1, 1]]]])}` },
 
 power({ name: "Fragments", tag: "Fragment reassembly", title: "Match|the pieces.", look: "grid",
