@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATHAR AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Non-blocking: without internet the deck opens at once with Segoe UI -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="glow"></div>
+<div id="back" class="stage"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="track"></div>
+<main id="stage" class="stage"></main>
+
+<nav id="hud" aria-label="Slides">
+  <button id="prev" aria-label="Previous slide">&#8592;</button>
+  <button id="count" aria-label="All slides"></button>
+  <button id="next" aria-label="Next slide">&#8594;</button>
+  <button id="full" aria-label="Full screen">Full screen</button>
+</nav>
+<div id="bar"><i></i></div>
+<div id="zoom" hidden><img alt=""></div>
+
+<script src="js/slides.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>
