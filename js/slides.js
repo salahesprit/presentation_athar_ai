@@ -38,8 +38,8 @@ const vision = (at, shot, tag, title, text, ask, answer) => ({ cls: "museum visi
 
 /* one family of models, told simply: what it does, how well, who it helps */
 const pic = (n, t = "") => `<figure>${img("show/" + n)}${t ? `<figcaption>${t}</figcaption>` : ""}</figure>`;
-/* small bar charts: [title, [name, value in %, best model?, text to show]] */
-const bars = l => `<div class="charts">${l.map(([t, r]) => `<section data-a><h3>${t}</h3>${r.map(([n, v, on, txt]) => `<p class="${on ? "on" : ""}"><span>${n}</span><b>${txt || v.toFixed(1) + "%"}</b><u><s style="width:${v}%"></s></u></p>`).join("")}</section>`).join("")}</div>`;
+/* comparison table: first row is the header, "+" marks the model we kept */
+const metrics = ([head, ...rows]) => `<div class="mt" data-a><table><thead><tr>${head.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr class="${r[0][0] === "+" ? "best" : ""}">${r.map(c => `<td>${c.replace(/^\+/, "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const power = o => ({ cls: "power", name: o.name, html: `
   <div class="text"><p class="tag" data-a>${o.tag}</p>${h(o.title)}
     <p class="lead" data-a>${o.lead}</p>
@@ -47,7 +47,7 @@ const power = o => ({ cls: "power", name: o.name, html: `
     <p class="for" data-a>${o.value}</p>
     <p class="test" data-a>${o.test}</p></div>
   <div class="pics ${o.look}" data-a>${o.pics}</div>
-  ${bars(o.charts)}` });
+  ${metrics(o.table)}` });
 
 const phase = (n, word, text, pic) => ({
   cls: "phase", name: word, behind: `<h2>${word}</h2>`,
@@ -174,15 +174,15 @@ power({ name: "Artifact type", tag: "Artifact type", title: "What|is it?", look:
   nums: [["90.3%", "right type of object, among 22"], ["91.1%", "right material, among 9"]],
   value: "<b>For museums:</b> a first catalogue record, ready to be checked.",
   test: "10,951 photos from The Met, Cleveland and Wikimedia.",
-  charts: [["Accuracy, by model", [["ResNet-50", 83.7], ["ConvNeXt-Tiny", 85.3], ["DINOv2-Large", 90.3, 1]]], ["Macro-F1, by model", [["ResNet-50", 80.1, 0, "0.801"], ["ConvNeXt-Tiny", 82.9, 0, "0.829"], ["DINOv2-Large", 88.4, 1, "0.884"]]]],
-  pics: pic("type-photo", "Islamic coin") + pic("type-map", "In red: what helps the model decide") }),
+  table: [["Model", "Val. F1", "Test F1", "Accuracy"], ["ResNet-50", "0.833", "0.801", "83.7%"], ["EfficientNet-B0", "0.851", "0.812", "84.3%"], ["ConvNeXt-Tiny", "0.841", "0.829", "85.3%"], ["DINOv3-Base", "0.888", "0.857", "88.3%"], ["DINOv2-Base", "0.898", "0.866", "88.6%"], ["SigLIP 2-Base", "0.895", "0.878", "89.7%"], ["+DINOv2-Large", "0.910", "0.884", "90.3%"]],
+  pics: pic("type-photo", "Islamic coin") + pic("type-map", "In red: what the model uses") }),
 
 power({ name: "Civilisation", tag: "Civilisation", title: "Who|made it?", look: "duo4",
   lead: "One photo gives the civilisation of the object, from Egyptian to Roman.",
   nums: [["85.4%", "right civilisation, among 10"], ["95.0%", "right one in the first 3 answers"]],
   value: "<b>For visitors:</b> they know at once whose history they are looking at.",
   test: "18,394 training photos and 1,155 test photos, The Met and Cleveland. Islamic and Byzantine are still confused.",
-  charts: [["Accuracy, by model", [["ConvNeXt-Large", 81.0], ["DINOv2 ViT-B/14", 84.1], ["Both together", 85.4, 1]]], ["Macro-F1, by model", [["ConvNeXt-Large", 80.2, 0, "0.802"], ["DINOv2 ViT-B/14", 83.6, 0, "0.836"], ["Both together", 84.8, 1, "0.848"]]]],
+  table: [["Model", "Training data", "Macro-F1", "Accuracy"], ["ConvNeXt-Tiny", "490 per class", "0.770", "78.1%"], ["ConvNeXt-Large", "490 per class", "0.802", "81.0%"], ["DINOv2 ViT-B/14", "490 per class", "0.828", "83.5%"], ["DINOv2 ViT-B/14", "new data", "0.836", "84.1%"], ["+ConvNeXt-L + DINOv2", "mixed", "0.848", "85.4%"]],
   pics: ["greek", "roman", "andean", "egyptian"].map(n => `<div>${pic(n)}${pic(n + "2", n[0].toUpperCase() + n.slice(1))}</div>`).join("") + `<p>In colour: where the model looks to decide.</p>` }),
 
 /* the whole OCR part on one slide: numbers and lines come from the four notebooks */
@@ -192,11 +192,12 @@ power({ name: "Civilisation", tag: "Civilisation", title: "Who|made it?", look: 
   ${[[2.2, 12.2, "jn"], [17.8, 7.6, "jw"], [28.4, 17.2, "pꜣ"], [49, 12.8, "pr"], [65, 28.8, "sspd"]].map(([x, w, t]) => `<div class="word" style="left:${x}%;width:${w}%" data-a><i></i><b>${t}</b></div>`).join("")}</div>
   <div class="egypttext"><p class="tag" data-a>Egyptian hieroglyphs</p><strong data-count data-a>3.2%</strong><p data-a>error on full lines. 98.2% of single words are read with no error.</p></div>
   <p class="mean" data-a>“Is this house equipped?” <span>Synthetic images. The translation comes from the text corpus.</span></p>
-  <div class="three">${[["Arabic handwriting", "arabic", "14.2%", "of characters wrong, on real archive pages", '<p class="read" lang="ar" dir="rtl">بمهمات دقيقة كان لا بد من تكليفه اياها امام توالي الامداث</p>', "Read by ATHAR: one letter is wrong."],
-    ["Medieval Latin", "latin", "6.9%", "of characters wrong, on real manuscripts", '<p class="read">tensione: sacer locus construi ceptus est.</p>', "Read by ATHAR with no error."],
-    ["Printed ancient Greek", "greekline", "3.9%", "of characters wrong, on books never seen", '<p class="read" lang="grc">πάντας ἀπολεῖν τοὺς</p>', "Line from the collection. Validation score."]]
-    .map(([t, i, n, l, r, c]) => `<article data-a><p class="tag">${t}</p>${img("show/" + i)}${r}<p class="cap">${c}</p><div><strong data-count>${n}</strong><p>${l}</p></div></article>`).join("")}</div>
-  <div class="more" data-a><p><b>For researchers and archives:</b> pages they can search and copy.</p><span>Short hieroglyph lines: CRNN-CTC 4.1% errors, TrOCR 13.3%.</span></div>` },
+  <div class="three">${[["Arabic handwriting", "arabic", '<p class="read" lang="ar" dir="rtl">بمهمات دقيقة كان لا بد من تكليفه اياها امام توالي الامداث</p>', "Read by ATHAR: one letter is wrong."],
+    ["Medieval Latin", "latin", '<p class="read">tensione: sacer locus construi ceptus est.</p>', "Read by ATHAR with no error."],
+    ["Printed ancient Greek", "greekline", '<p class="read" lang="grc">πάντας ἀπολεῖν τοὺς</p>', "Line from the collection. Validation score."]]
+    .map(([t, i, r, c]) => `<article data-a><p class="tag">${t}</p>${img("show/" + i)}${r}<p class="cap">${c}</p></article>`).join("")}</div>
+  ${metrics([["", "Hieroglyph words", "Hieroglyph lines", "Short hieroglyph lines", "Arabic", "Latin", "Greek"], ["+CRNN-CTC, characters wrong", "0.62%", "3.17%", "4.10%", "14.23%", "6.94%", "3.93%"], ["TrOCR, characters wrong", "—", "—", "13.32%", "15.67%", "—", "—"], ["CRNN-CTC, words wrong", "—", "—", "—", "42.9%", "31.5%", "—"], ["TrOCR, words wrong", "—", "—", "—", "35.5%", "—", "—"]])}
+  <div class="more" data-a><p><b>For researchers and archives:</b> pages they can search and copy.</p><span>— no figure available. Hieroglyph images are synthetic.</span></div>` },
 
 /* damage segmentation alone, with every score of its benchmark (IoU: overlap with the expert's map) */
 { cls: "power seg", name: "Damage segmentation", html: `
@@ -207,14 +208,14 @@ power({ name: "Civilisation", tag: "Civilisation", title: "Who|made it?", look: 
     <p class="test" data-a>Tested on 63 images of the ARTeFACT dataset.</p></div>
   <div class="maps" data-a>${pic("seg-wall", "Photo")}${pic("seg-wall-expert", "Expert's map")}</div>
   <p class="key" data-a><i style="background:#27ae60"></i>Peeling, marked by an expert (ARTeFACT dataset)</p>
-  ${bars([["SegFormer-B5, by damage", [["Material loss", 49.9, 1], ["Peeling", 34.7, 1], ["Cracks", 17.8, 1]]], ["Mean, by model", [["DINOv2-Small", 24.1], ["SegFormer-B2", 28.0], ["SegFormer-B5", 34.1, 1]]]])}` },
+  ${metrics([["Overlap (IoU)", "Material loss", "Peeling", "Cracks", "Mean"], ["DINOv2-Small", "30.8%", "27.3%", "14.2%", "24.1%"], ["SegFormer-B2", "50.0%", "25.9%", "8.2%", "28.0%"], ["+SegFormer-B5", "49.9%", "34.7%", "17.8%", "34.1%"]])}` },
 
 power({ name: "Fragments", tag: "Fragment reassembly", title: "Match|the pieces.", look: "grid",
   lead: "ATHAR finds which fragments were side by side.",
   nums: [["51%", "true neighbour in the first 3 answers, on fresco puzzles"], ["92%", "true neighbour ranked first, when the breaks are fresh"]],
   value: "<b>For conservators:</b> the pieces to try together first.",
   test: "Harder on real Pompeii fragments: AUC 0.611.",
-  charts: [["Side by side or not, AUC", [["Edges only", 79.9, 0, "0.799"], ["Appearance only", 82.7, 0, "0.827"], ["Both together", 85.1, 1, "0.851"]]], ["In the first 3 answers", [["Appearance only", 36.6], ["Edges only", 46.4], ["Both together", 51.0, 1]]]],
+  table: [["Method", "Frescoes, AUC", "Top 3", "Pompeii, AUC", "Top 3"], ["Chance", "0.500", "—", "0.500", "77.5%"], ["Edges only", "0.799", "46.4%", "0.592", "84.0%"], ["Appearance only", "0.827", "36.6%", "0.589", "81.1%"], ["+Both together", "0.851", "51.0%", "0.611", "84.8%"]],
   pics: pic("join1", "Two pieces matched") + pic("join2", "Two pieces matched") }),
 
 /* every method we tried, in order; each picture goes from the damage to what the model gave */
@@ -226,7 +227,7 @@ power({ name: "Fragments", tag: "Fragment reassembly", title: "Match|the pieces.
     .map(([a, b, t, d, ok], i) => `<article class="${ok ? "kept" : ""}" style="--i:${i}" data-a><div class="ba">${img("show/road-" + a)}${img("show/road-" + b, "after")}${ok ? "<em>Kept</em>" : ""}</div><b>${i + 1}. ${t}</b><p>${d}</p></article>`).join("")}
   ${[[["Model", "Parameters", "LPIPS ↓", "PSNR ↑", "SSIM ↑"], ["Pix2Pix", "54.4 M", "0.061", "34.36 dB", "0.957"], ["LaMa*", "29.4 M", "0.279", "16.89 dB", "0.883"], ["+Big-LaMa", "51.0 M", "0.033", "35.41 dB", "0.961"]],
     [["Method", "Geometry", "Gap copied", "Time"], ["FLUX alone", "none", "—", "—"], ["+Hybrid, medallion", "mirror", "100%", "88.6 s"], ["+Hybrid, meander", "repetition", "100%", "119.5 s"]]]
-    .map(([head, ...rows]) => `<div class="mt" data-a><table><thead><tr>${head.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr class="${r[0][0] === "+" ? "best" : ""}">${r.map(c => `<td>${c.replace(/^\+/, "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("")}</div>
+    .map(metrics).join("")}</div>
   <div class="more" data-a><p><b>Always labelled as an AI proposal.</b></p><span>↓ lower is better, ↑ higher is better. * Unreliable run. Mosaics are judged by eye.</span></div>` },
 
 /* 26 */ { cls: "results", name: "Results at a glance", html: `
