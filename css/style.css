@@ -282,6 +282,7 @@ figcaption{font-size:24px;line-height:1.35;color:var(--soft);margin-top:16px}
 .board article{padding:26px 30px;height:262px;display:flex;flex-direction:column}
 .board b{font-size:29px}.board strong{font-size:84px;margin:12px 0 auto;letter-spacing:-.04em;color:var(--gold);white-space:nowrap}.board small{font:500 32px Figtree,"Segoe UI",sans-serif;letter-spacing:0}
 .board span,.board em{font-size:25px;line-height:1.35}.board span{color:var(--soft)}
+.wide2{grid-column:span 2}.pair{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:36px}.pair div{display:flex;flex-direction:column}
 .results h3{margin:36px 0 0;font-size:36px}.take{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:14px;font-size:28px;line-height:1.38;color:var(--soft)}
 
 /* 27 */

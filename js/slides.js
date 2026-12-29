@@ -152,9 +152,9 @@ const SLIDES = [
   <blockquote data-a id="reply">“A bull buried like a king: here is Apis, god of Memphis.”</blockquote>${visitButton}</div>` },
 
 /* 15 */ { cls: "goals", name: "Objectives", html: `
-  ${h("Eight models, eight questions")}
-  ${[["Understand the object","u",[["Artifact Type","Family, sub-family and material","What is it?"],["Civilisation","One of 10 civilisations","Who made it?"],["Text Recognition","Hieroglyphs, Arabic, Latin","What does it say?"],["Greek OCR","Printed ancient Greek editions","What does the book say?"]]],["Preserve the object","p",[["Damage Segmentation","Material loss, peeling, cracks","Where is it damaged?"],["Generative Restoration","Fills the missing parts","How did it look?"],["Virtual Restoration","Mosaics, rebuilt by their geometry","What was the pattern?"],["Fragment Reassembly","Finds which pieces touched","Do they fit together?"]]]]
-    .map(([t,c,l], k) => `<section class="${c}"><h3 data-a>${t}</h3><div>${l.map(([a,b,m], i) => `<article data-a><i>${k * 4 + i + 1}</i><b>${a}</b><span>${b}</span><em>${m}</em></article>`).join("")}</div></section>`).join("")}` },
+  ${h("Eight models, seven questions")}
+  ${[["Understand the object","u",[["Artifact Type","Family, sub-family and material","What is it?"],["Civilisation","One of 10 civilisations","Who made it?"],["Text Recognition","Hieroglyphs, Arabic, Latin","What does it say?"],["Greek OCR","Printed ancient Greek editions","What does the book say?"]]],["Preserve the object","p",[["Damage Segmentation","Material loss, peeling, cracks","Where is it damaged?"],["Artifact Restoration","Fills the missing parts of objects, and rebuilds mosaics by their geometry","How did it look?",1],["Fragment Reassembly","Finds which pieces touched","Do they fit together?"]]]]
+    .map(([t,c,l], k) => `<section class="${c}"><h3 data-a>${t}</h3><div>${l.map(([a,b,m,wide], i) => `<article class="${wide ? "wide2" : ""}" data-a><i>${k * 4 + i + 1}</i><b>${a}</b><span>${b}</span><em>${m}</em></article>`).join("")}</div></section>`).join("")}` },
 
 /* 16 */ { cls: "pipeline", name: "Architecture", html: `
   ${h("From image to intelligence")}
@@ -234,8 +234,8 @@ power({ name: "Fragments", tag: "Fragment reassembly", title: "Match|the pieces.
 
 /* 26 */ { cls: "results", name: "Results at a glance", html: `
   ${h("Results at a glance")}
-  <div class="board">${[["Artifact Type","DINOv2-Large (frozen)","Macro-F1, 22 classes","0.884"],["Civilisation","ConvNeXt-L + DINOv2","Accuracy, 10 classes","85.4%"],["Text Recognition","CRNN-CTC","Error, hieroglyph words","0.62%"],["Greek OCR","Compact CRNN-CTC","Validation CER","3.93%"],["Damage Segmentation","SegFormer-B5","Mean damage IoU","34.1%"],["Generative Restoration","Big-LaMa fine-tuned","LPIPS (lower = better)","0.033"],["Virtual Restoration","Geometry + FLUX.1-Fill","Copy coverage","100%"],["Fragment Reassembly","Appearance + edge fusion","AUC (DAFNE)","0.851"]]
-    .map(([a,m,k,s], i) => `<article class="${i < 4 ? "u" : "p"}" data-a><b>${a}</b><strong>${s}</strong><span>${k}</span><em>${m}</em></article>`).join("")}</div>
+  <div class="board">${[["Artifact Type","DINOv2-Large (frozen)","Macro-F1, 22 classes","0.884"],["Civilisation","ConvNeXt-L + DINOv2","Accuracy, 10 classes","85.4%"],["Text Recognition","CRNN-CTC","Error, hieroglyph words","0.62%"],["Greek OCR","Compact CRNN-CTC","Validation CER","3.93%"],["Damage Segmentation","SegFormer-B5","Mean damage IoU","34.1%"],["Artifact Restoration","Big-LaMa fine-tuned","Objects, LPIPS (lower = better)","0.033",["Geometry + FLUX.1-Fill","Mosaics, copy coverage","100%"]],["Fragment Reassembly","Appearance + edge fusion","AUC (DAFNE)","0.851"]]
+    .map(([a,m,k,s,more], i) => `<article class="${i < 4 ? "u" : "p"}${more ? " wide2" : ""}" data-a><b>${a}</b>${more ? `<div class="pair">${[[m,k,s], more].map(([m,k,s]) => `<div><strong>${s}</strong><span>${k}</span><em>${m}</em></div>`).join("")}</div>` : `<strong>${s}</strong><span>${k}</span><em>${m}</em>`}</article>`).join("")}</div>
   <h3 data-a>Key takeaways</h3>
   <div class="take">${["Pre-trained models win on photos. Small models we trained ourselves win on ancient texts.","Recognition is strong; thin cracks and real fragments remain the hardest.","Every module measures its limits: leakage-free splits, calibration, uncertainty."].map(t => `<p data-a>${t}</p>`).join("")}</div>` },
 
