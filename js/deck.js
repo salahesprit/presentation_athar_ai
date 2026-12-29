@@ -9,7 +9,7 @@
   history.scrollRestoration = "manual";
 
   /* ---------- timeline: 1 unit = 90% of the window height ---------- */
-  const LONG = { cover: .5, phase: .8, prologue: 1.2, problem: 1, solution: 2.2, pipeline: 1.4, hannibal: 1.8, museum3d: 3.2, platform: 4.6, demo: 2.6, museum: .7, statue: 1.3, scripts: 1.9, road: 1.6 };      // scenes that play while you scroll
+  const LONG = { cover: .5, phase: .8, prologue: 1.2, solution: 2.2, pipeline: 1.4, hannibal: 1.8, museum3d: 3.2, platform: 4.6, demo: 2.6, museum: .7, statue: 1.3, scripts: 1.9, road: 1.6 };      // scenes that play while you scroll
   let acc = 0;
   const S = SLIDES.map((d, i) => {
     const e = document.createElement("section"), kind = d.cls.split(" ").find(c => LONG[c]);
@@ -47,9 +47,9 @@
     hannibal:  () => ({ x: 6.2, y: -.3, s: .9, rx: .1, b: 0, g: 1, e: .7 }),
     museum3d:  () => ({ x: 7, y: -.3, s: .9, rx: .1, b: 0, g: 1, e: .3 }),
     museum:    () => ({ x: -7, y: -.4, s: .9, rx: .1, b: 0, g: 1, e: .02 }),
+    unity:     () => ({ x: -7, y: -.4, s: .9, rx: .1, b: 0, g: 1, e: .02 }),
     platform:  () => ({ x: 0, y: -.4, s: 3, rx: .1, b: 0, g: 1, e: .02 }),
     agenda:    () => ({ x: 0, y: -.5, s: 2.7, rx: .1, b: 0, g: 0, e: .05 }),
-    problem:   q => ({ x: 2.3, y: 0, s: .86, rx: .15, b: seg(q, 0, .8) * .4, g: 0, e: .95 }),
     challenge: () => ({ x: .2, y: 0, s: 1.25, rx: .1, b: .85, g: 0, e: .035 }),
     solution:  q => ({ x: 1.75, y: -.02, s: 1.02, rx: .13, b: mix(.6, 0, seg(q, .02, .5)), g: clamp((q - .5) / .38), e: 1, scan: q > .02 && q < .5 ? mix(2.2, -2.2, seg(q, .02, .5)) : 9 }),
     promise:   () => ({ x: -1.65, y: .5, s: 1.9, rx: .1, b: 0, g: 1, e: .06 }),
@@ -62,7 +62,7 @@
   const pose = (o, q) => {
     if (o.phase) { const [a, b, g] = PH[o.d.name]; return { x: 0, y: -.98, s: .92, rx: .16, b: mix(a, b, q), g, e: 1 }; }
     const f = VIEW[o.d.cls.split(" ")[0]]; if (f) return f(q);
-    const after = o.i > 13, side = o.i % 2 ? 1 : -1;                 // text slides: a dark close-up of the engraving
+    const after = o.i > 12, side = o.i % 2 ? 1 : -1;                 // text slides: a dark close-up of the engraving
     return { x: side * .9, y: side * .35 - .2, s: 2.5, rx: .08, b: after ? 0 : .3, g: after ? 1 : 0, e: .022 };
   };
 
@@ -194,7 +194,7 @@
       else S3.transform = "none";
       S3.opacity = z > 0 ? clamp(1 - z * 2) : clamp(e * 1.3);
       if (o.back) { const B = o.back.style; B.opacity = z > 0 ? clamp(1 - z * 1.6) : e; B.transform = `scale(${z > 0 ? 1 + z * .35 : 1.22 - .22 * e})`; }
-      const n = o.parts.length, full = /cover|phase|solution|problem|hannibal|museum/.test(o.d.cls), src = o.scrub && !full ? q : clamp((x - .25) / .75);
+      const n = o.parts.length, full = /cover|phase|solution|hannibal|museum/.test(o.d.cls), src = o.scrub && !full ? q : clamp((x - .25) / .75);
       const head = o.scrub && !full;                             // titles first, then the rest follows the scroll
       o.parts.forEach((p, j) => {
         const word = p.parentNode.className === "w", v = head && word ? clamp((x - .25) / .75) : src, d = head && !word ? j / n : j / n * .8;
@@ -278,7 +278,7 @@
 
   /* cards lean towards the mouse */
   stage.addEventListener("pointermove", e => {
-    const c = e.target.closest("article,.board button,.goals button"); if (!c || calm || overview) return;
+    const c = e.target.closest("article"); if (!c || calm || overview) return;
     const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
     c.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${y * -5}deg)`;
     c.onpointerleave = () => c.style.transform = "";

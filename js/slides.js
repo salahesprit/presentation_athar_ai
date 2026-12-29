@@ -36,7 +36,7 @@ const QUESTIONS = ["What is it?", "How old is it?", "Is something written on it?
 const vision = (at, shot, tag, title, text, ask, answer) => ({ cls: "museum vision" + (at === "class" ? " side" : ""), name: tag, at, solo: true, html: `${img(shot, "flat bg")}
   <div class="text"><p class="tag" data-a>${tag}</p>${h(title)}<p class="lead" data-a>${text}</p><div class="talk"><p class="q1" data-a>${ask}</p><p class="a1" data-a>${answer}</p></div></div>` });
 
-/* ---------- benchmark sheets of the eight models: a click on a result opens them, the PDF has them at the end ---------- */
+/* ---------- benchmark sheets of the eight models: the "details" buttons open them, the PDF has them at the end ---------- */
 const objective = (n, o) => ({
   cls: "obj " + (n < 5 ? "understand" : "preserve"),
   name: o.title,
@@ -160,7 +160,7 @@ const SLIDES = [
 /* what is inside: each line opens its part */
 { cls: "summary", name: "Summary", html: `
   ${h("Summary")}
-  <ol>${[["The problem", "Rich heritage, hard to understand", "Engage"], ["What we found", "Users, existing tools and their limits", "Investigate"], ["Our solution", "One photo, one story, told by Hannibal", "Our solution"], ["Virtual museum", "Walk through our collection", "Virtual museum"],
+  <ol>${[["The problem", "Rich heritage, hard to understand", "Engage"], ["What we found", "Users, existing tools and their limits", "Investigate"], ["Our solution", "One photo, one story, told by Hannibal", "Our solution"], ["Virtual museum", "Made with Unity, guided by our avatar", "Virtual museum"],
     ["Eight models", "What they do and how well", "Objectives"], ["Platform and demo", "ATHAR online, step by step", "The live platform"], ["Offer and impact", "Visitors, museums, schools and the SDGs", "Our offer"], ["What comes next", "Avatars in museums and in schools", "Limitations and future work"]]
     .map(([t, d, g], i) => `<li data-a><button data-go="@${g}"><i>${i + 1}</i><b>${t}</b><span>${d}</span></button></li>`).join("")}</ol>` },
 
@@ -176,12 +176,6 @@ const SLIDES = [
     .map(([p,t,d], i) => `<button class="c${i}" data-go="@${t}" data-a>${img(p)}<b>${t}</b><span>${d}</span></button>`).join("")}</div>` },
 
 /* 4 */ phase(1, "Engage", "The challenge and the problem we chose to address.", "engage"),
-
-/* 6 */ { cls: "problem", name: "The problem", html: `
-  <div class="photo flat">${img("problem")}</div>
-  ${h("Seen everywhere.|Understood nowhere.")}
-  <p class="lead" data-a>Imagine finding an old object. You only have a photograph. Knowing what it is, where it comes from and what it means still takes several sources and hours of manual research.</p>
-  <p class="punch" data-a>The knowledge exists. It is locked in archives, catalogues and experts' heads.</p>` },
 
 /* 7 */ { cls: "challenge", name: "Big idea and challenge", html: `
   <div class="left"><p class="tag" data-a>Big idea</p>${h("Cultural heritage &amp; artificial intelligence")}
@@ -206,10 +200,13 @@ const SLIDES = [
     .map(r => `<tr><th>${r[0]}</th>${r.slice(1).map(mark).join("")}</tr>`).join("")}</tbody></table>
   <p class="punch" data-a>Generic tools recognise. Guides explain. ATHAR does both, and helps experts preserve.</p>` },
 
-/* 12 */ { cls: "learned", name: "What we learned", html: `
+/* 12 */ { cls: "learned data4", name: "What we learned", html: `
   ${h("What we learned")}
   <div class="four">${[["No specialised tool","Generic tools recognise objects but know little about heritage, and rarely explain."],["Objects are damaged","Worn, cracked or fragmented objects: recognition alone is not enough."],["Data is scattered","Open museum datasets exist but are mostly non-Tunisian: transfer learning and enrichment are needed."],["AI can invent history","Generative models produce plausible but false details: trust mechanisms are required."]]
     .map(([t,d]) => `<article data-a><b>${t}</b><p>${d}</p></article>`).join("")}</div>
+  <h3 data-a>Our data: real museum collections, gathered through their APIs</h3>
+  <div class="sources">${[["Cleveland Museum of Art", "Object photos and 3D scans"], ["The Met, New York", "Photos for type, civilisation and restoration"], ["Louvre, Paris", "Masterpieces of our online collection"], ["Bardo, Tunis", "Mosaics for restoration and fragments"]]
+    .map(([t,d]) => `<div data-a><b>${t}</b><p>${d}</p></div>`).join("")}</div>
   <p class="punch" data-a>Our conclusion: a specialised, complete and trustworthy AI is needed.</p>` },
 
 /* 13 */ phase(3, "Act", "Objectives, benchmarking, evaluation, results, demo and SDGs.", "act"),
@@ -233,19 +230,24 @@ const SLIDES = [
     .map(([d,f,t,y], i) => `<figure data-item data-x="${(i - 1) * 560}" data-y="0" data-big="1.32">${turn(d, 48, f, 800, 800)}<figcaption><b>${t}</b>${y}</figcaption></figure>`).join("")}</div>
   <p class="foot">Real objects, scanned in 3D by their museum, inside ATHAR.</p>` },
 
-{ cls: "museum intro", name: "Virtual museum", at: -1, html: `${img("museum-1", "flat bg")}
+/* the museum itself: made with Unity. The picture is a capture of it */
+{ cls: "unity", name: "Virtual museum", html: `
   <div class="text"><p class="tag" data-a>Our virtual museum</p>${h("Step inside|the museum")}
-  <p class="lead" data-a>Hannibal walks with you through our collection and explains the project.</p>
-  <blockquote data-a>“You give me one photo. Eight models study it. Then I tell you its story.”</blockquote>${visitButton}</div>` },
+  <p class="lead" data-a>We created the virtual museum with Unity. Hannibal walks with you and explains the collection.</p>
+  <blockquote data-a>“You give me one photo. Eight models study it. Then I tell you its story.”</blockquote>${visitButton}</div>
+  <figure data-a>${img("museum-unity", "", "Capture of the virtual museum: a gallery with columns, paintings and sculptures")}<figcaption>Capture of our virtual museum, made with Unity</figcaption></figure>
+  <dl>${[["Engine", "Unity, in real-time 3D"], ["Visit", "You walk online, room by room"], ["Objects", "Real pieces, scanned in 3D by their museum"], ["Guide", "Hannibal, our talking 3D avatar"]]
+    .map(([t, d]) => `<div data-a><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>` },
 { cls: "statue museum side", name: "Ask Hannibal", at: 2, html: `${img("museum2", "flat bg")}
   <div class="text"><p class="tag" data-a>The Apis bull, 400–100 BC</p>${h("Ask him|what you want")}
+  <ol class="chain" data-a>${[["You ask", "by text or voice"], ["AI answers", "a language model"], ["Voice", "speech synthesis"], ["3D avatar", "Hannibal speaks"]].map(([t, d]) => `<li><b>${t}</b>${d}</li>`).join("")}</ol>
   <div class="asks" data-a>${QUESTIONS.slice(0, 5).map((q, i) => `<button data-ask="${i}">${q}</button>`).join("")}</div>
   <blockquote data-a id="reply">“A bull buried like a king: here is Apis, god of Memphis.”</blockquote>${visitButton}</div>` },
 
 /* 15 */ { cls: "goals", name: "Objectives", html: `
   ${h("Eight models, eight questions")}
   ${[["Understand the object","u",[["Artifact Type","Family, sub-family and material","What is it?"],["Civilisation","One of 10 civilisations","Who made it?"],["Text Recognition","Hieroglyphs, Arabic, Latin","What does it say?"],["Greek OCR","Printed ancient Greek editions","What does the book say?"]]],["Preserve the object","p",[["Damage Segmentation","Material loss, peeling, cracks","Where is it damaged?"],["Generative Restoration","Fills the missing parts","How did it look?"],["Virtual Restoration","Mosaics, rebuilt by their geometry","What was the pattern?"],["Fragment Reassembly","Finds which pieces touched","Do they fit together?"]]]]
-    .map(([t,c,l], k) => `<section class="${c}"><h3 data-a>${t}</h3><div>${l.map(([a,b,m], i) => `<button data-a data-go="obj${k * 4 + i + 1}"><i>${k * 4 + i + 1}</i><b>${a}</b><span>${b}</span><em>${m}</em></button>`).join("")}</div></section>`).join("")}` },
+    .map(([t,c,l], k) => `<section class="${c}"><h3 data-a>${t}</h3><div>${l.map(([a,b,m], i) => `<article data-a><i>${k * 4 + i + 1}</i><b>${a}</b><span>${b}</span><em>${m}</em></article>`).join("")}</div></section>`).join("")}` },
 
 /* 16 */ { cls: "pipeline", name: "Architecture", html: `
   ${h("From image to intelligence")}
@@ -314,7 +316,7 @@ power({ name: "Fragments", tag: "Fragment reassembly", title: "Match|the pieces.
 /* 26 */ { cls: "results", name: "Results at a glance", html: `
   ${h("Results at a glance")}
   <div class="board">${[["Artifact Type","DINOv2-Large (frozen)","Macro-F1, 22 classes","0.884"],["Civilisation","ConvNeXt-L + DINOv2","Accuracy, 10 classes","85.4%"],["Text Recognition","CRNN-CTC","Error, hieroglyph words","0.62%"],["Greek OCR","Compact CRNN-CTC","Validation CER","3.93%"],["Damage Segmentation","SegFormer-B5","Mean damage IoU","34.1%"],["Generative Restoration","Big-LaMa fine-tuned","LPIPS (lower = better)","0.033"],["Virtual Restoration","Geometry + FLUX.1-Fill","Copy coverage","100%"],["Fragment Reassembly","Appearance + edge fusion","AUC (DAFNE)","0.851"]]
-    .map(([a,m,k,s], i) => `<button class="${i < 4 ? "u" : "p"}" data-go="obj${i + 1}" data-a><b>${a}</b><strong>${s}</strong><span>${k}</span><em>${m}</em></button>`).join("")}</div>
+    .map(([a,m,k,s], i) => `<article class="${i < 4 ? "u" : "p"}" data-a><b>${a}</b><strong>${s}</strong><span>${k}</span><em>${m}</em></article>`).join("")}</div>
   <h3 data-a>Key takeaways</h3>
   <div class="take">${["Pre-trained models win on photos. Small models we trained ourselves win on ancient texts.","Recognition is strong; thin cracks and real fragments remain the hardest.","Every module measures its limits: leakage-free splits, calibration, uncertainty."].map(t => `<p data-a>${t}</p>`).join("")}</div>` },
 
