@@ -151,45 +151,42 @@ const mark = v => `<td class="${v.toLowerCase()}"><i></i>${v}</td>`;
 
 const SLIDES = [
 /* 1 */ { cls: "cover", name: "ATHAR AI", behind: "<h1>ATHAR AI</h1>", html: `
-  ${img("object", "flat")}
+  ${img("vase-cover", "flat full")}
   <p class="kicker" data-a>Final project presentation</p><p class="kicker end" data-a>CBL · 2026</p>
   <div class="tells" data-a>Every object<br>has a story.<br>ATHAR tells it.</div>
-  <p class="lead" data-a>AI-powered Tunisian cultural heritage intelligence</p>
+  <p class="lead" data-a>AI-powered cultural heritage intelligence</p>
   <footer data-a><p>Karim Mlayah, Emna Karray,<br>Mohamed Salah Amiche,<br>Mariem Baghdedi, Firas Houas,<br>Hazem Jbali</p><p class="dim">Supervised by Jihene Jebri &amp; Sarra Zouari</p></footer>` },
 
+/* what is inside: each line opens its part */
+{ cls: "summary", name: "Summary", html: `
+  ${h("Summary")}
+  <ol>${[["The problem", "Rich heritage, hard to understand", "Engage"], ["What we found", "Users, existing tools and their limits", "Investigate"], ["Our solution", "One photo, one story, told by Hannibal", "Our solution"], ["Virtual museum", "Walk through our collection", "Virtual museum"],
+    ["Eight models", "What they do and how well", "Objectives"], ["Platform and demo", "ATHAR online, step by step", "The live platform"], ["Offer and impact", "Visitors, museums, schools and the SDGs", "Our offer"], ["What comes next", "Avatars in museums and in schools", "Limitations and future work"]]
+    .map(([t, d, g], i) => `<li data-a><button data-go="@${g}"><i>${i + 1}</i><b>${t}</b><span>${d}</span></button></li>`).join("")}</ol>` },
+
 /* 2 */ { cls: "prologue", name: "Prologue", html: `
-  ${img("museum", "bg flat")}
-  ${h("In 2025, more than|11 million visitors|came to Tunisia.")}
-  <p class="after" data-a>Most of them left without knowing what they had seen.</p>
-  <p class="last" data-a>ATHAR AI makes Tunisian heritage speak.</p>` },
+  ${img("vase-prologue", "flat full")}
+  ${h("You stand in front|of an old object.|It says nothing.")}
+  <p class="after" data-a>The label gives a name and a date. The story is missing.</p>
+  <p class="last" data-a>ATHAR AI makes heritage speak.</p>` },
 
 /* 3 */ { cls: "agenda", name: "Our CBL journey", html: `
   ${h("Our CBL journey")}
-  <div class="cards">${[["engage","Engage","The challenge and the problem we chose to address",4],["amphora","Investigate","Guiding questions, key findings and insights",8],["act","Act","Objectives, benchmarking, evaluation, results, demo and SDGs",13]]
-    .map(([p,t,d,g], i) => `<button class="c${i}" data-go="${g}" data-a>${img(p)}<b>${t}</b><span>${d}</span></button>`).join("")}</div>` },
+  <div class="cards">${[["engage","Engage","The challenge and the problem we chose to address"],["amphora","Investigate","Guiding questions, key findings and insights"],["act","Act","Objectives, benchmarking, evaluation, results, demo and SDGs"]]
+    .map(([p,t,d], i) => `<button class="c${i}" data-go="@${t}" data-a>${img(p)}<b>${t}</b><span>${d}</span></button>`).join("")}</div>` },
 
 /* 4 */ phase(1, "Engage", "The challenge and the problem we chose to address.", "engage"),
-
-/* 5 */ { cls: "context", name: "The context", html: `
-  ${h("Rich heritage, growing audience")}
-  <div class="stats">
-    <div data-a><strong data-count>11M+</strong><b>visitors in 2025</b><p>An all-time record for Tunisia, +10% compared with 2024.</p></div>
-    <div data-a><strong data-count>9</strong><b>UNESCO sites</b><p>Carthage, Dougga, El Jem, Kairouan, Djerba and more.</p></div>
-    <div data-a><strong data-count>3,000+</strong><b>archaeological sites</b><p>Plus 35 public museums across the country.</p></div>
-  </div>
-  <p class="punch" data-a>The heritage is world-class. The visitor experience is not yet digital.</p>
-  <p class="source" data-a>Sources: Tunisian National Tourist Office (via Travel Weekly), UNESCO, OECD Competition Assessment Review Tunisia 2023.</p>` },
 
 /* 6 */ { cls: "problem", name: "The problem", html: `
   <div class="photo flat">${img("problem")}</div>
   ${h("Seen everywhere.|Understood nowhere.")}
-  <p class="lead" data-a>Imagine finding an old Tunisian object. You only have a photograph. Knowing what it is, where it comes from and what it means still takes several sources and hours of manual research.</p>
+  <p class="lead" data-a>Imagine finding an old object. You only have a photograph. Knowing what it is, where it comes from and what it means still takes several sources and hours of manual research.</p>
   <p class="punch" data-a>The knowledge exists. It is locked in archives, catalogues and experts' heads.</p>` },
 
 /* 7 */ { cls: "challenge", name: "Big idea and challenge", html: `
   <div class="left"><p class="tag" data-a>Big idea</p>${h("Cultural heritage &amp; artificial intelligence")}
-  <p class="tag" data-a>Essential question</p><p class="q" data-a>How can AI help anyone identify, understand and preserve a Tunisian heritage object from a single photo?</p></div>
-  <div class="right"><p class="tag" data-a>The challenge</p><p class="c" data-a>Design an AI platform that identifies, reads, analyses and explains Tunisian heritage objects, reliably and in the user's language.</p></div>` },
+  <p class="tag" data-a>Essential question</p><p class="q" data-a>How can AI help anyone identify, understand and preserve a heritage object from a single photo?</p></div>
+  <div class="right"><p class="tag" data-a>The challenge</p><p class="c" data-a>Design an AI platform that identifies, reads, analyses and explains heritage objects, reliably and in the user's language.</p></div>` },
 
 /* 8 */ phase(2, "Investigate", "What we found before building anything.", "amphora"),
 
@@ -205,13 +202,13 @@ const SLIDES = [
 /* 11 */ { cls: "matrix", name: "Existing solutions", html: `
   ${h("Existing solutions &amp; their limits")}
   <table data-a><thead><tr><th></th><th class="us">ATHAR</th><th>Google Lens</th><th>Google Arts &amp; Culture</th><th>Smartify</th><th>Audioguide / guide</th></tr></thead><tbody>
-  ${[["Specialised in Tunisian heritage","Yes","No","Partly","No","Yes"],["Identifies type, material, period","Yes","Partly","No","Partly","Yes"],["Reads inscriptions and motifs","Yes","Partly","No","No","Partly"],["Damage, restoration, fragments","Yes","No","No","No","No"],["Tells a story in the visitor's language","Yes","No","Partly","Partly","Yes"],["Works without pre-registered content","Yes","Yes","No","No","No"],["Available 24/7 at low cost","Yes","Yes","Yes","Yes","No"]]
+  ${[["Identifies type, material, period","Yes","Partly","No","Partly","Yes"],["Reads inscriptions and motifs","Yes","Partly","No","No","Partly"],["Damage, restoration, fragments","Yes","No","No","No","No"],["Tells a story in the visitor's language","Yes","No","Partly","Partly","Yes"],["Works without pre-registered content","Yes","Yes","No","No","No"],["Available 24/7 at low cost","Yes","Yes","Yes","Yes","No"]]
     .map(r => `<tr><th>${r[0]}</th>${r.slice(1).map(mark).join("")}</tr>`).join("")}</tbody></table>
   <p class="punch" data-a>Generic tools recognise. Guides explain. ATHAR does both, and helps experts preserve.</p>` },
 
 /* 12 */ { cls: "learned", name: "What we learned", html: `
   ${h("What we learned")}
-  <div class="four">${[["No specialised tool","Generic tools recognise objects but know little about Tunisian heritage, and rarely explain."],["Objects are damaged","Worn, cracked or fragmented objects: recognition alone is not enough."],["Data is scattered","Open museum datasets exist but are mostly non-Tunisian: transfer learning and enrichment are needed."],["AI can invent history","Generative models produce plausible but false details: trust mechanisms are required."]]
+  <div class="four">${[["No specialised tool","Generic tools recognise objects but know little about heritage, and rarely explain."],["Objects are damaged","Worn, cracked or fragmented objects: recognition alone is not enough."],["Data is scattered","Open museum datasets exist but are mostly non-Tunisian: transfer learning and enrichment are needed."],["AI can invent history","Generative models produce plausible but false details: trust mechanisms are required."]]
     .map(([t,d]) => `<article data-a><b>${t}</b><p>${d}</p></article>`).join("")}</div>
   <p class="punch" data-a>Our conclusion: a specialised, complete and trustworthy AI is needed.</p>` },
 
@@ -220,7 +217,7 @@ const SLIDES = [
 /* 14 */ { cls: "solution", name: "Our solution", html: `
   ${img("vase", "vessel flat")}
   ${h("Take a photo.|Hear the story.")}
-  <p class="lead" data-a>ATHAR turns any photo of a Tunisian heritage object into reliable, explained and connected knowledge, in seconds.</p>
+  <p class="lead" data-a>ATHAR turns any photo of a heritage object into reliable, explained and connected knowledge, in seconds.</p>
   <div class="trio3" data-a><p><strong>8</strong> AI models</p><p><strong>1</strong> platform</p><p><strong>4</strong> languages</p></div>` },
 
 /* Hannibal turns once while you scroll */
@@ -348,6 +345,7 @@ vision("class", "museumclass", "Perspective: schools", "In class, history|answer
   "How did you cross the Alps?", "“In 218 BC, with my army and my elephants. Many never reached Italy.”"),
 
 /* 31 */ { cls: "team", name: "The team", behind: "<h2>Thank</h2><h2>you</h2>", html: `
+  ${img("vase-end", "flat full")}
   <p class="q" data-a>Questions?</p>
   <div class="people">${Object.entries(MEDIA.team).map(([n, p]) => `<div data-a>${p ? `<img src="${p}" alt="">` : `<span>${n.split(" ").map(x => x[0]).join("")}</span>`}<b>${n}</b></div>`).join("")}</div>
   <p class="lead" data-a>Supervised by Jihene Jebri &amp; Sarra Zouari</p>` }

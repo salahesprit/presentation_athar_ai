@@ -102,7 +102,7 @@ const makeScene = () => {
     vec3 warm=vec3(1.,.84,.64), col=alb*warm*nl*geo*at*2.3+f0*warm*ggx(n,v,L,rough)*at*geo*7.;
     col+=alb*vec3(1.,.55,.28)*(max(dot(n,rim),0.)*1.5+max(dot(n,rl),0.)*.5)+f0*vec3(1.,.7,.42)*(ggx(n,v,rim,rough)*9.+ggx(n,v,rl,rough)*5.);
     col+=alb*vec3(.10,.07,.055)*(.6+.4*n.y); col*=ao;
-    col+=vec3(1.,.55,.16)*seam*(.10+.9*exp(-pow((vL.y/3.45+.5-uGold*1.15+.05)*14.,2.))*step(uGold,.995));
+    col+=vec3(1.,.55,.16)*seam*(.34+.9*exp(-pow((vL.y/3.45+.5-uGold*1.15+.05)*14.,2.))*step(uGold,.995));
     col+=vec3(1.,.72,.38)*exp(-pow((vL.y-uScan)*26.,2.))*.7*(in_?0.:1.);
     col*=uExp*mix(1.,.2+.8*smoothstep(.1,.6,uExp),seam); col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14); o=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
   }`);

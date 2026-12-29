@@ -57,7 +57,9 @@
     team:      () => ({ x: 0, y: .82, s: .6, rx: .14, b: 0, g: 1, e: 1.05 })
   };
   const PH = { Engage: [0, .1, 0], Investigate: [.34, .24, 0], Act: [.24, .06, 0] };
-  const view = (o, q) => {
+  /* on text slides the vase is only a pale engraving in the paper (o: opacity) */
+  const view = (o, q) => { const v = pose(o, q); return v.e < .1 ? { ...v, e: 1, o: .1 } : { ...v, o: 1 }; };
+  const pose = (o, q) => {
     if (o.phase) { const [a, b, g] = PH[o.d.name]; return { x: 0, y: -.98, s: .92, rx: .16, b: mix(a, b, q), g, e: 1 }; }
     const f = VIEW[o.d.cls.split(" ")[0]]; if (f) return f(q);
     const after = o.i > 13, side = o.i % 2 ? 1 : -1;                 // text slides: a dark close-up of the engraving
@@ -124,7 +126,7 @@
 
   /* free visit: walk with the arrows, look with the mouse, ask questions */
   const ui = $("#visit"), key = {}, me = { x: 0, z: 4, a: 0, p: 0, go: null, at: -2 }; let sound = true;
-  const GUIDE = [["What is ATHAR?", "ATHAR turns any photo of a Tunisian heritage object into reliable, explained and connected knowledge, in seconds."], ["How does it work?", "You take a photo. Eight models study the type, the civilisation, the texts and the damage. Then I tell you the story, in four languages."], ["Can I trust you?", "Every answer has a confidence score, and restorations are labelled as AI proposals. We never rewrite history."], ["Who made you?", "Karim, Emna, Mohamed Salah, Mariem, Firas and Hazem, supervised by Jihene Jebri and Sarra Zouari."]];
+  const GUIDE = [["What is ATHAR?", "ATHAR turns any photo of a heritage object into reliable, explained and connected knowledge, in seconds."], ["How does it work?", "You take a photo. Eight models study the type, the civilisation, the texts and the damage. Then I tell you the story, in four languages."], ["Can I trust you?", "Every answer has a confidence score, and restorations are labelled as AI proposals. We never rewrite history."], ["Who made you?", "Karim, Emna, Mohamed Salah, Mariem, Firas and Hazem, supervised by Jihene Jebri and Sarra Zouari."]];
   const hush = () => window.speechSynthesis?.cancel();
   function speak(t) { hush(); if (!sound || !window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(t), v = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); u.voice = v.find(v => /ryan|george|guy|david|mark|male/i.test(v.name) && !/female/i.test(v.name)) || v[0] || null; u.lang = u.voice?.lang || "en-GB"; u.rate = .95; u.pitch = .8; speechSynthesis.speak(u); }
   function say(t) { ui.querySelector(".said").textContent = t; speak(t); }
@@ -223,14 +225,15 @@
   function draw(t, covered) {
     let i = 0; while (i < S.length - 1 && s >= S[i + 1].start) i++;
     const o = S[i], n = S[i + 1], q = clamp((s - o.start) / (o.hold * .75)), m = n ? smooth(clamp((s - o.end) / (n.start - o.end))) : 0;
-    const a = view(o, q), b = n ? view(n, 0) : a, v = {}; for (const k of ["x", "y", "s", "rx", "b", "g", "e"]) v[k] = mix(a[k], b[k], m);
+    const a = view(o, q), b = n ? view(n, 0) : a, v = {}; for (const k of ["x", "y", "s", "rx", "b", "g", "e", "o"]) v[k] = mix(a[k], b[k], m);
     v.scan = m ? 9 : a.scan ?? 9;
     const T = calm ? 0 : t, still = calm || document.documentElement.classList.contains("awake") === false && !moved;
     const want = still ? [-2.4 + Math.sin(T * .3) * .8, 2, 4.4] : [mouse[0] * 9, 1.1 - mouse[1] * 6, 4];
     for (let k = 0; k < 3; k++) lamp[k] += (want[k] - lamp[k]) * .055;
     for (const k of [0, 1]) tilt[k] += ((calm ? 0 : mouse[k]) - tilt[k]) * .05;
     const rise = out(intro);
-    $("#glow").style.transform = `translate3d(${v.x * 270 * K}px,${-v.y * 60 * K}px,0)`; $("#glow").style.opacity = clamp(.3 + v.e * .75) * rise;
+    $("#glow").style.transform = `translate3d(${clamp(v.x, -2.2, 2.2) * 270 * K}px,${-v.y * 60 * K}px,0)`; $("#glow").style.opacity = clamp(.3 + v.e * .75) * rise;
+    $("#gl").style.opacity = v.o;
     if (!covered) G?.draw({ ...v, y: v.y - (1 - rise) * .8, e: v.e * rise, ry: s * .62 + T * .07 + tilt[0] * .5, rx: v.rx + tilt[1] * .16, light: lamp, time: T });
   }
 
@@ -302,7 +305,7 @@
     if (z) { zoom.firstElementChild.src = z.firstElementChild.src; zoom.hidden = false; }
     if (e.target.closest("[data-visit]")) visit(true);
     const k = e.target.closest("[data-ask]"); if (k && V) { const t = MUSEUM.objects[S[cur].d.at].says[k.dataset.ask]; $("#reply").textContent = `“${t}”`; speak(t); }
-    if (b) { const g = b.dataset.go; if (g.startsWith("obj")) sheet(g.slice(3) - 1); else go(g - 1); }
+    if (b) { const g = b.dataset.go; if (g.startsWith("obj")) sheet(g.slice(3) - 1); else go(g[0] === "@" ? S.findIndex(o => o.d.name === g.slice(1)) : g - 1); }
   });
   const full = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.();
   $("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1);

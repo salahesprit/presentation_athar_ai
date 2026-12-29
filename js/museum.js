@@ -30,23 +30,23 @@ const makeMuseum = cv => {
 
   /* ---- programs ---- */
   const build = (a, b) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, a], [gl.FRAGMENT_SHADER, b]]) { const o = gl.createShader(t); gl.shaderSource(o, "#version 300 es\nprecision highp float;\n" + s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); return p; };
-  const CAM = `uniform mat4 uV; uniform vec3 uC; uniform float uM;`, END_ = `vec3 fin(vec3 c,float d){ c=mix(vec3(.012,.006,.004),c,exp(-d*.034)); c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); return pow(clamp(c,0.,1.),vec3(1./2.2)); }`;
+  const CAM = `uniform mat4 uV; uniform vec3 uC; uniform float uM;`, END_ = `vec3 fin(vec3 c,float d){ c=mix(vec3(1.25,.90,.60),c,exp(-d*.016)); c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); return pow(clamp(c,0.,1.),vec3(1./2.2)); }`;
   const room = build(`layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in float m; ${CAM} out vec3 P,Q; flat out float T; void main(){ P=p; Q=n; T=m; gl_Position=uV*vec4(p.x,p.y*uM,p.z,1.); }`,
   `in vec3 P,Q; flat in float T; ${CAM} uniform vec3 uH; out vec4 o; ${END_}
   float h(vec3 p){ p=fract(p*vec3(.1031,.103,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.x+p.y)*p.z); }
   float ns(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
   float spot(vec3 l,vec3 to,float a,float b,vec3 n){ vec3 d=l-P; float r=length(d); d/=r; return smoothstep(a,b,dot(-d,normalize(to-l)))*max(dot(n,d),0.)/(1.+r*r*.09); }
-  void main(){ vec3 n=normalize(Q); float g=ns(P*3.1)*.5+ns(P*9.)*.3+ns(P*31.)*.2, al=1.; vec3 a=vec3(.40,.235,.15)*(.7+.5*g);
+  void main(){ vec3 n=normalize(Q); float g=ns(P*3.1)*.5+ns(P*9.)*.3+ns(P*31.)*.2, al=1.; vec3 a=vec3(.70,.50,.33)*(.86+.24*g);
     vec3 E=uC-P; E.y=uC.y-P.y; float d=length(E);
-    if(T==1.) a=vec3(.50,.32,.21)*(.65+.6*g);
-    if(T==3.) a=vec3(.17,.105,.07)*(.8+.4*g);
+    if(T==1.) a=vec3(.80,.61,.43)*(.84+.28*g);
+    if(T==3.) a=vec3(.36,.125,.055)*(.8+.4*g);
     if(T==4.) a=vec3(.42,.26,.10);
-    if(T==2.){ vec2 t=P.xz/1.25, f=abs(fract(t)-.5); float c=mod(floor(t.x)+floor(t.y),2.), v=smoothstep(.06,.0,abs(ns(P*1.3+ns(P*3.)*1.4)-.5)); a=mix(vec3(.10,.055,.036),vec3(.17,.10,.066),c)*(.8+.4*g)+v*.03; a*=1.-.6*smoothstep(.488,.497,max(f.x,f.y)); al=mix(.93,.52,pow(1.-abs(E.y)/d,4.)); }
-    if(T==7.) a=vec3(.42,.27,.18)*(.75+.35*g); if(T==8.) a=vec3(.30,.165,.085)*(.6+.6*ns(P*vec3(2.,26.,3.))); if(T==9.) a=vec3(.045,.05,.04)*(.7+.6*g);
+    if(T==2.){ vec2 t=P.xz/1.25, f=abs(fract(t)-.5); float c=mod(floor(t.x)+floor(t.y),2.), v=smoothstep(.06,.0,abs(ns(P*1.3+ns(P*3.)*1.4)-.5)); a=mix(vec3(.46,.30,.185),vec3(.74,.57,.40),c)*(.86+.24*g)-v*.05; a*=1.-.6*smoothstep(.488,.497,max(f.x,f.y)); al=mix(.93,.52,pow(1.-abs(E.y)/d,4.)); }
+    if(T==7.) a=vec3(.76,.57,.39)*(.86+.24*g); if(T==8.) a=vec3(.30,.165,.085)*(.6+.6*ns(P*vec3(2.,26.,3.))); if(T==9.) a=vec3(.045,.05,.04)*(.7+.6*g);
     if(P.x>20.){ float li=0.; for(float i=0.;i<3.;i++){ vec3 l=vec3(34.4,2.2,-1.4-i*3.5)-P; float r=length(l); li+=max(dot(n,l/r),0.)/(1.+r*r*.10)*1.5; }
       li+=spot(vec3(41.6,3.5,-7.),vec3(41.,1.8,-11.),.55,.95,n)*3.; vec3 hl=uH-P; float hd=dot(hl,hl); if(T==2.) a*=1.3;
-      vec3 c=a*(vec3(1.,.80,.56)*li+vec3(.13,.09,.07)+vec3(1.,.66,.28)*max(dot(n,normalize(hl)),0.)*1.3/(.6+hd));
-      if(T==6.) c=vec3(1.,.74,.44)*(1.1+.25*sin(P.y*1.2)); if(T==2.){ float r=length(hl.xz); c+=vec3(1.,.68,.3)*(smoothstep(.05,.0,abs(r-.52))*.7+smoothstep(.6,.0,r)*.18); }
+      vec3 c=a*(vec3(1.,.90,.72)*li*.75+vec3(.58,.51,.43)+vec3(1.,.66,.28)*max(dot(n,normalize(hl)),0.)*1.3/(.6+hd));
+      if(T==6.) c=vec3(1.,.74,.44)*(1.1+.25*sin(P.y*1.2)); if(T==2.){ float r=length(hl.xz); c=mix(c,vec3(.80,.22,.05),smoothstep(.05,.0,abs(r-.52))*.85); c+=vec3(1.,.68,.3)*smoothstep(.6,.0,r)*.3; }
       o=vec4(fin(c,d),al); return; }
     float k=floor((-P.z-10.)/${GAP}+.5), li=0.;
     for(float i=k-1.;i<=k+1.;i++){ if(i<0.||i>${N - 1}.) continue; float s=mod(i,2.)<.5?-1.:1., z=-10.-i*${GAP};
@@ -54,17 +54,17 @@ const makeMuseum = cv => {
     li+=spot(vec3(0.,5.8,2.),vec3(0.,0.,-1.),.86,.97,n)*3.6; li+=spot(vec3(0.,5.6,${END + 6}.),vec3(0.,2.8,${END}.),.80,.97,n)*1.6;
     float cove=exp(-abs(P.y-4.)*1.5)*(.35+.65*smoothstep(0.,1.,abs(P.x)-3.5));
     vec3 hl=uH-P; float hd=dot(hl,hl);
-    float ao=mix(.45,1.,smoothstep(0.,.9,P.y+(T==2.?1.:0.)))*(T==2.?mix(.4,1.,smoothstep(0.,1.1,5.-abs(P.x))):1.);
-    vec3 c=a*(vec3(1.,.80,.56)*li+vec3(1.,.62,.32)*cove*.42+vec3(.10,.07,.055)*(.7+.3*n.y)+vec3(1.,.66,.28)*max(dot(n,normalize(hl)),0.)*1.1/(.6+hd))*ao;
+    float ao=mix(.72,1.,smoothstep(0.,.9,P.y+(T==2.?1.:0.)))*(T==2.?mix(.4,1.,smoothstep(0.,1.1,5.-abs(P.x))):1.);
+    vec3 c=a*(vec3(1.,.88,.70)*li*.72+vec3(1.,.78,.52)*cove*.45+vec3(.62,.54,.45)*(.8+.2*n.y)+vec3(1.,.66,.28)*max(dot(n,normalize(hl)),0.)*1.1/(.6+hd))*ao;
     if(T==5.) c=vec3(1.,.62,.28)*.95; if(T==5.5) c=vec3(1.,.62,.28)*.3;
-    if(T==2.){ vec3 ho=uH-P; float r=length(ho.xz); c+=vec3(1.,.68,.3)*(smoothstep(.05,.0,abs(r-.52))*.7+smoothstep(.02,.0,abs(r-.66))*.35+smoothstep(.6,.0,r)*.18); }
+    if(T==2.){ vec3 ho=uH-P; float r=length(ho.xz); c=mix(c,vec3(.80,.22,.05),smoothstep(.05,.0,abs(r-.52))*.85+smoothstep(.02,.0,abs(r-.66))*.6); c+=vec3(1.,.68,.3)*smoothstep(.6,.0,r)*.3; }
     o=vec4(fin(c,d),al); }`);
   const card = build(`${CAM} uniform vec3 uP,uX,uY; out vec2 q; out vec3 P; void main(){ q=vec2(gl_VertexID&1,gl_VertexID>>1); vec3 p=uP+uX*(q.x-.5)+uY*q.y; P=p; p.y*=uM; gl_Position=uV*vec4(p,1.); }`,
   `in vec2 q; in vec3 P; uniform sampler2D uA; ${CAM} uniform float uK,uT,uL; out vec4 o; ${END_}
   void main(){ vec4 c=texture(uA,vec2(q.x,1.-q.y)); float d=distance(uC,P), f=exp(-d*.034);
     if(uK==1.){ float sc=.93+.07*sin(P.y*150.-uT*5.), b=smoothstep(.0,.30,q.y); c*=b; c.rgb=c.rgb*sc*1.08+vec3(1.,.7,.34)*c.a*(1.-smoothstep(.02,.42,q.y))*.55; c*=mix(.985,1.,sin(uT*23.)); c*=uL; }
-    if(uK==3.){ float w=mix(.62,.34,q.y), e=abs(q.x-.5)/w; float g=(1.-smoothstep(.55,1.,e))*pow(1.-q.y,1.4)*smoothstep(0.,.1,q.y)*(.75+.25*sin(q.y*60.-uT*4.)); o=vec4(vec3(1.,.68,.32)*g*.5*uL,g*.12*uL); return; }
-    c.rgb*=f*(uK==2.?.88:uK==0.?1.04:1.); if(c.a<.01) discard; o=c; }`);
+    if(uK==3.){ float w=mix(.62,.34,q.y), e=abs(q.x-.5)/w; float g=(1.-smoothstep(.55,1.,e))*pow(1.-q.y,1.4)*smoothstep(0.,.1,q.y)*(.75+.25*sin(q.y*60.-uT*4.)); o=vec4(vec3(1.,.72,.38)*g*.6*uL,g*.5*uL); return; }
+    if(c.a<.01) discard; f=exp(-d*.016); c.rgb=mix(fin(vec3(0.),1e4)*c.a,c.rgb,f); o=c; }`);
   const U = (p, l) => Object.fromEntries(l.map(n => [n, gl.getUniformLocation(p, n)])), A = U(room, ["uV","uC","uM","uH"]), B = U(card, ["uV","uC","uM","uP","uX","uY","uA","uK","uT","uL"]);
   const va = gl.createVertexArray(), none = gl.createVertexArray(); gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
   [[3, 0], [3, 3], [1, 6]].forEach(([n, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 28, o * 4); });
@@ -80,9 +80,9 @@ const makeMuseum = cv => {
   const want = (s, on) => { if (on === s.on) return; s.on = on; if (on) s.f.forEach((f, i) => bmp(f).then(b => s.on ? s.b[i] = b : b.close())); else { s.b.forEach(b => b?.close()); s.b = []; s.at = -1; } };
   const show = (s, i) => { if (i === s.at) return; let b = s.b[i]; if (!b) { if (s.at >= 0) return; b = s.b.find(Boolean); if (!b) return; put(s.t, b); return; } s.at = i; put(s.t, b); };
   let sign, board; const paintText = () => {
-    M.objects.forEach((o, i) => tags[i] = label([[o.name, `500 40px ${SERIF}`, 40, pale], [o.when, "400 28px Figtree,sans-serif", 88, gold]], 760, 120)); M.walls.forEach((o, i) => wall[i] = { ...wall[i], n: label([[o.t, `500 44px ${SERIF}`, 40, pale]], 760, 80) });
+    M.objects.forEach((o, i) => tags[i] = label([[o.name, `500 40px ${SERIF}`, 40, pale], [o.when, "400 28px Figtree,sans-serif", 88, gold]], 760, 120)); M.walls.forEach((o, i) => wall[i] = { ...wall[i], n: label([[o.t, `500 44px ${SERIF}`, 40, "#3a2010"]], 760, 80) });
     board = label([["Carthage", `500 76px ${SERIF}`, 80, pale], ["814 BC   Carthage is founded", `400 44px ${SERIF}`, 190, pale], ["218 BC   Hannibal crosses the Alps", `400 44px ${SERIF}`, 265, gold], ["146 BC   Rome destroys Carthage", `400 44px ${SERIF}`, 340, pale]], 1000, 420);
-    sign = label([["أثر", '700 430px "Segoe UI",Tahoma,serif', 260, gold], ["ATHAR AI", `500 92px ${SERIF}`, 600, pale]], 1024, 700); };
+    sign = label([["أثر", '700 430px "Segoe UI",Tahoma,serif', 260, "#a34a1a"], ["ATHAR AI", `500 92px ${SERIF}`, 600, "#3a2010"]], 1024, 700); };
   M.walls.forEach((o, i) => { wall[i] = { t: tex() }; bmp(o.f).then(b => put(wall[i].t, b, true)); }); paintText(); document.fonts?.ready.then(paintText);
 
   /* ---- where to stand, and where Hannibal waits ---- */
@@ -111,7 +111,7 @@ const makeMuseum = cv => {
       const cls = E[0] > 20; let up = 0; obj.forEach((o, i) => { if (cls) { want(o, i === 1); if (o.on) show(o, Math.round(12 + Math.sin(time * .5) * 11)); return; } const d = Math.abs(o.z - E[2]); want(o, d < 17 && o.z < E[2] + 4 || (o.on && d < 23)); if (!o.on) return;
         let q = Math.atan2(E[0] - SIDE(i) * PX, E[2] - o.z) - front[i]; q -= Math.round(q / 6.28319) * 6.28319; const j = Math.max(0, Math.min(24, 12 + Math.round(q / .1309))); if (j !== o.at && (up < 2 || o.at < 0)) { up++; show(o, j); } });
 
-      gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(.02, .01, .007, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.activeTexture(gl.TEXTURE0);
+      gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(.9, .85, .78, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.activeTexture(gl.TEXTURE0);
       const list = []; if (cls) list.push({ d: 9, t: obj[1].t, p: [38.3, .9, -8.8], w: .75 * M.objects[1].w, h: .75 * M.objects[1].h, k: 0 }); else M.objects.forEach((o, i) => { if (Z(i) < E[2] + 1 && obj[i].on) list.push({ d: Math.hypot(SIDE(i) * PX - E[0], Z(i) - E[2]), t: obj[i].t, p: [SIDE(i) * PX, PED[i], Z(i)], w: o.w, h: o.h, k: 0 }); });
       const hw = 1.32 * 480 / 690; if (H.z < E[2]) list.push({ d: Math.hypot(H.x - E[0], H.z - E[2]), t: han.t, p: [H.x, .66 + Math.sin(time * 1.3) * .012, H.z], w: hw, h: 1.32, k: 1 }); list.sort((a, b) => b.d - a.d);
       for (const m of [-1, 1]) {
