@@ -180,6 +180,8 @@ th{text-align:left;font-weight:500}table{border-collapse:collapse;width:100%;fon
 .talk{margin-top:44px;display:flex;flex-direction:column;gap:18px;width:100%}
 .q1{align-self:flex-end;background:#8b3d13;color:#fffbf4;border-radius:26px 26px 4px 26px;padding:18px 28px;font-size:31px}
 .a1{align-self:flex-start;border:1px solid #a34a1a66;background:#fffbf4e6;border-radius:26px 26px 26px 4px;padding:20px 30px;font:italic 400 35px/1.3 var(--serif);font-variation-settings:"opsz" 11;max-width:640px}
+.duo h2{font-size:84px;white-space:nowrap}.duo .talk{margin-top:36px;gap:16px}.duo .a1{font-size:33px;padding:16px 28px 18px;transition:box-shadow .5s}.duo .a1 small{display:block;font:500 24px/1.2 Figtree,"Segoe UI",sans-serif;color:var(--gold);margin-bottom:6px}
+.duo .mi{align-self:flex-end;border-radius:26px 26px 4px 26px}.duo.sh .ha,.duo.sm .mi{box-shadow:0 0 0 3px var(--gold)}
 .nohall .bg{display:block}
 
 #visit{position:fixed;inset:0;z-index:150;pointer-events:none;font-size:clamp(14px,1.15vw,24px)}#visit[hidden]{display:none}
@@ -328,7 +330,7 @@ figcaption{font-size:24px;line-height:1.35;color:var(--soft);margin-top:16px}
 .future h2{font-size:84px;width:1200px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:60px;width:1130px;margin-top:64px}
 .two h3{margin-bottom:26px;color:var(--gold)}
-.two p{font-size:30px;line-height:1.35;border-top:1px solid var(--line);padding:22px 0;min-height:126px}
+.two p{font-size:29px;line-height:1.35;border-top:1px solid var(--line);padding:17px 0;min-height:112px}
 .future .punch{position:absolute;bottom:72px;font-size:54px}
 
 /* 31 */

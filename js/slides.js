@@ -350,13 +350,19 @@ power({ name: "Fragments", tag: "Fragment reassembly", title: "Match|the pieces.
 /* 30 */ { cls: "future", name: "Limitations and future work", html: `
   <div class="photo flat">${img("monument")}</div>
   ${h("Limitations &amp; future work")}
-  <div class="two">${[["Limitations",["Mostly museum photos: real field photos not yet evaluated","Simulated damage and synthetic hieroglyph data","Thin cracks and real fragments remain hard","Some test sets small or still sealed"]],["Future work",["Collect real field photos with museums and the INP","Link damage segmentation to automatic restoration","Quantitative protocol for virtual restoration","Mobile app and Arabic voice for Hannibal"]]].map(([t,l]) => `<section><h3 data-a>${t}</h3>${l.map(x => `<p data-a>${x}</p>`).join("")}</section>`).join("")}</div>
+  <div class="two">${[["Limitations",["Mostly museum photos: real field photos not yet evaluated","Simulated damage and synthetic hieroglyph data","Thin cracks and real fragments remain hard","Some test sets small or still sealed"]],["Future work",["Collect real field photos with museums and the INP","Link damage segmentation to automatic restoration","Quantitative protocol for virtual restoration","Mobile app and Arabic voice for Hannibal","Two avatars, two AI models, talking to each other"]]].map(([t,l]) => `<section><h3 data-a>${t}</h3>${l.map(x => `<p data-a>${x}</p>`).join("")}</section>`).join("")}</div>
   <p class="punch" data-a>One photo. Eight models. One story.</p>` },
 
 vision(7, "museum7", "Perspective: museums", "Tomorrow, beside|every statue", "In real museums, an avatar stands next to the statue. Visitors ask it whatever they want, in their own language.",
   "What colours did you have?", "“Originally the skin was painted reddish brown, the wig black and the kilt white.”"),
 vision("class", "museumclass", "Perspective: schools", "In class, history|answers back", "In private schools too, students learn history by talking with the avatars of those who made it.",
   "How did you cross the Alps?", "“In 218 BC, with my army and my elephants. Many never reached Italy.”"),
+
+/* two civilisations talk: Hannibal and Minnefer, an object of the collection, side by side in 3D */
+{ cls: "museum vision duo", name: "Perspective: avatars", at: "duo", solo: true, html: `${img("museumduo", "flat bg")}
+  <div class="text"><p class="tag" data-a>Perspective: avatars</p>${h("When civilisations|talk to each other")}<p class="lead" data-a>Two avatars, two AI models. Each one speaks for its own civilisation, and answers the other.</p>
+  <div class="talk">${[["Minnefer, Egypt", "I served in the palace, two thousand years before you."], ["Hannibal, Carthage", "And I crossed the Alps with elephants. What did you leave us?"], ["Minnefer, Egypt", "My name, carved at my feet. You can still read it."]]
+    .map(([n, t]) => `<p class="a1 ${n[0] === "M" ? "mi" : "ha"}" data-a><small>${n}</small>“${t}”</p>`).join("")}</div></div>` },
 
 /* 31 */ { cls: "team", name: "The team", behind: "<h2>Thank</h2><h2>you</h2>", html: `
   ${img("vase-end", "flat full")}

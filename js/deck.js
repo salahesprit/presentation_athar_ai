@@ -120,6 +120,7 @@
     if (!V) return false; const dt = Math.min(.1, (now - lastT) / 1000); lastT = now;
     const c = visiting ? free(dt) : museumAt(); hall.style.visibility = c ? "visible" : "hidden"; if (!c) { seen = false; return false; }
     hall.style.opacity = visiting ? 1 : c.see; const look = calm || visiting ? 0 : 1;
+    if (c.duo && !calm) { const e = S[cur].e; if (S[cur].d.at === "duo") { const b = Math.floor(now / 4000) % 2; e.classList.toggle("sm", !!b); e.classList.toggle("sh", !b); } }
     V.draw({ ...c, tx: c.tx + tilt[0] * .8 * look, ty: c.ty - tilt[1] * .35 * look }, c.h, calm ? 0 : now / 1000, dt, c.shift, !seen || calm); seen = true;
     return visiting || c.see === 1;
   }
