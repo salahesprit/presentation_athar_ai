@@ -216,10 +216,13 @@ power({ name: "Fragments", tag: "Fragment reassembly", title: "Match|the pieces.
 { cls: "road", name: "Restore", html: `
   <p class="tag" data-a>Restore</p>${h("Five tries to see it whole")}
   <div class="tries"><h3 data-a>Small gaps, in objects</h3><h3 data-a>Large gaps, in mosaics</h3>
-  ${[["gap", "pix2pix", "Pix2Pix", "0.061", "error (LPIPS)", "192 runs. The gap is filled, but blurry."], ["gap", "lama", "LaMa", "0.279", "error, unreliable run", "Trained from zero. The gap stays empty."], ["gap", "biglama", "Big-LaMa", "0.033", "error (LPIPS), the lowest", "Pre-trained, then tuned by us. Blurry in large gaps.", 1],
-    ["hole", "flux", "FLUX alone", "—", "no score, judged by eye", "Sharp, but it invents a second medallion."], ["hole", "hybrid", "Geometry + FLUX", "100%", "of the gap filled", "Copies the mosaic's own pieces. FLUX only blends the edges.", 1]]
-    .map(([a, b, t, n, u, d, ok], i) => `<article class="${ok ? "kept" : ""}" style="--i:${i}" data-a><div class="ba">${img("show/road-" + a)}${img("show/road-" + b, "after")}${ok ? "<em>Kept</em>" : ""}</div><b>${i + 1}. ${t}</b><strong>${n}</strong><span>${u}</span><p>${d}</p></article>`).join("")}</div>
-  <div class="more" data-a><p><b>Always labelled as an AI proposal.</b></p><span>Big-LaMa is also the best in PSNR (35.4 dB) and SSIM (0.961).</span></div>` },
+  ${[["gap", "pix2pix", "Pix2Pix", "192 runs. The gap is filled, but blurry."], ["gap", "lama", "LaMa", "Trained from zero. The gap stays empty."], ["gap", "biglama", "Big-LaMa", "Pre-trained, then tuned by us. Blurry in large gaps.", 1],
+    ["hole", "flux", "FLUX alone", "Sharp, but it invents a second medallion."], ["hole", "hybrid", "Geometry + FLUX", "Copies the mosaic's own pieces. FLUX only blends the edges.", 1]]
+    .map(([a, b, t, d, ok], i) => `<article class="${ok ? "kept" : ""}" style="--i:${i}" data-a><div class="ba">${img("show/road-" + a)}${img("show/road-" + b, "after")}${ok ? "<em>Kept</em>" : ""}</div><b>${i + 1}. ${t}</b><p>${d}</p></article>`).join("")}
+  ${[[["Model", "Parameters", "LPIPS ↓", "PSNR ↑", "SSIM ↑"], ["Pix2Pix", "54.4 M", "0.061", "34.36 dB", "0.957"], ["LaMa*", "29.4 M", "0.279", "16.89 dB", "0.883"], ["+Big-LaMa", "51.0 M", "0.033", "35.41 dB", "0.961"]],
+    [["Method", "Geometry", "Gap copied", "Time"], ["FLUX alone", "none", "—", "—"], ["+Hybrid, medallion", "mirror", "100%", "88.6 s"], ["+Hybrid, meander", "repetition", "100%", "119.5 s"]]]
+    .map(([head, ...rows]) => `<div class="mt" data-a><table><thead><tr>${head.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr class="${r[0][0] === "+" ? "best" : ""}">${r.map(c => `<td>${c.replace(/^\+/, "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("")}</div>
+  <div class="more" data-a><p><b>Always labelled as an AI proposal.</b></p><span>↓ lower is better, ↑ higher is better. * Unreliable run. Mosaics are judged by eye.</span></div>` },
 
 /* 26 */ { cls: "results", name: "Results at a glance", html: `
   ${h("Results at a glance")}
