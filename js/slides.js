@@ -33,8 +33,6 @@ const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${icon[n
 /* ---------- the virtual museum: "at" is the object you stop at (see js/museum-data.js) ---------- */
 const visitButton = `<button class="enter" data-visit data-a>Visit freely</button>`;
 const QUESTIONS = ["What is it?", "How old is it?", "Is something written on it?", "What does it show?", "Is it damaged?", "How did it look when new?"];
-const exhibit = (at, name, when, says, facts) => ({ cls: "museum side", name, at, shot: at, html: `${img("museum" + at, "flat bg")}
-  <div class="text"><p class="tag" data-a>${when}</p>${h(name)}<blockquote data-a>“${says}”</blockquote><p class="facts" data-a>${facts}</p></div>` });
 const vision = (at, shot, tag, title, text, ask, answer) => ({ cls: "museum vision" + (at === "class" ? " side" : ""), name: tag, at, solo: true, html: `${img(shot, "flat bg")}
   <div class="text"><p class="tag" data-a>${tag}</p>${h(title)}<p class="lead" data-a>${text}</p><div class="talk"><p class="q1" data-a>${ask}</p><p class="a1" data-a>${answer}</p></div></div>` });
 
@@ -232,9 +230,7 @@ const SLIDES = [
   <div class="text"><p class="tag" data-a>Our virtual museum</p>${h("Step inside|the museum")}
   <p class="lead" data-a>Hannibal walks with you through our collection and explains the project.</p>
   <blockquote data-a>“You give me one photo. Eight models study it. Then I tell you its story.”</blockquote>${visitButton}</div>` },
-exhibit(0, "Punic coin|of Tanit", "ca. 350–320 BC", "Tanit and the horse, on a silver piece two and a half centimetres wide: a Punic coin from Sicily.", "Silver, Ø 2.5 cm. The Cleveland Museum of Art"),
-exhibit(4, "Vespasian, recut|from a Nero", "AD 64–79", "Look closely: Nero hides beneath Vespasian. Rome recut the face it wished to forget.", "Marble, 40 cm. The Cleveland Museum of Art"),
-{ cls: "museum side", name: "Ask Hannibal", at: 6, html: `${img("museum6", "flat bg")}
+{ cls: "statue museum side", name: "Ask Hannibal", at: 2, html: `${img("museum2", "flat bg")}
   <div class="text"><p class="tag" data-a>The Apis bull, 400–100 BC</p>${h("Ask him|what you want")}
   <div class="asks" data-a>${QUESTIONS.slice(0, 5).map((q, i) => `<button data-ask="${i}">${q}</button>`).join("")}</div>
   <blockquote data-a id="reply">“A bull buried like a king: here is Apis, god of Memphis.”</blockquote>${visitButton}</div>` },

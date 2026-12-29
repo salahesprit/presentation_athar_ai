@@ -9,7 +9,7 @@
   history.scrollRestoration = "manual";
 
   /* ---------- timeline: 1 unit = 90% of the window height ---------- */
-  const LONG = { cover: .5, phase: .8, prologue: 1.2, problem: 1, solution: 2.2, pipeline: 1.4, hannibal: 1.8, museum3d: 3.2, platform: 4.6, demo: 2.6, museum: .7 };      // scenes that play while you scroll
+  const LONG = { cover: .5, phase: .8, prologue: 1.2, problem: 1, solution: 2.2, pipeline: 1.4, hannibal: 1.8, museum3d: 3.2, platform: 4.6, demo: 2.6, museum: .7, statue: 1.3 };      // scenes that play while you scroll
   let acc = 0;
   const S = SLIDES.map((d, i) => {
     const e = document.createElement("section"), kind = d.cls.split(" ").find(c => LONG[c]);
@@ -111,7 +111,7 @@
     const A = V.stop(walk[i].d.at), n = walk[i + 1], B = n ? V.stop(n.d.at) : A, t = n ? clamp((s - walk[i].anchor) / (n.anchor - walk[i].anchor)) : 0, e = smooth(t), u = smooth(clamp(1 - t / .4)), w = smooth(clamp((t - .6) / .4)), f = 1 - u - w, c = {};
     c.x = mix(A.x, B.x, e) * (1 - Math.sin(t * Math.PI) * .7); c.y = 1.64 + Math.sin(t * 40) * .012 * Math.sin(t * Math.PI); c.z = mix(A.z, B.z, e) + Math.max(0, a.anchor - s) * 2.4;
     c.tx = c.x + (A.tx - A.x) * u + (B.tx - B.x) * w; c.ty = c.y + (A.ty - A.y) * u + (B.ty - B.y) * w - .06 * f; c.tz = c.z + (A.tz - A.z) * u + (B.tz - B.z) * w - 5 * f;
-    const sh = o => o.d.at < 0 ? .22 : -.3; c.shift = sh(walk[i]) * u + (n ? sh(n) * w : 0); c.h = t > .12 && n ? B.h : A.h; c.see = see; return c;
+    const sh = o => o.d.at < 0 ? .22 : -.3; c.shift = sh(walk[i]) * u + (n ? sh(n) * w : 0); c.h = t > .06 && n ? [B.h[0] * w + .15 * (1 - w), Math.max(B.h[1], c.z - 9)] : A.h; c.see = see; return c;
   }
   function museum(now) {
     if (!asked && (now > 3500 || rooms.some(o => Math.abs(o.start - s) < 5))) openMuseum();
@@ -261,7 +261,7 @@
     n = clamp(n, 0, S.length - 1); const to = n ? S[n].anchor : 0;
     if (jump || calm) { tw = null; s = to; scrollTo(0, s * U); return; }
     const d = Math.abs(to - s); if (d < .002) return;
-    tw = { n, from: s, to, dur: S[n].d.at !== undefined && S[cur]?.d.at !== undefined && !S[n].d.solo && Math.abs(n - cur) === 1 ? 4200 : Math.abs(n - cur) > 1 ? Math.min(2400, 1100 + d * 300) : 1100 + d * (d > 3 ? 900 : 480) };
+    tw = { n, from: s, to, dur: S[n].d.at !== undefined && S[cur]?.d.at !== undefined && !S[n].d.solo && Math.abs(n - cur) === 1 ? 5600 : Math.abs(n - cur) > 1 ? Math.min(2400, 1100 + d * 300) : 1100 + d * (d > 3 ? 900 : 480) };
   }
   const step = d => go((tw ? tw.n : cur) + d);
   /* if the scroll stops between two slides, finish the move */
