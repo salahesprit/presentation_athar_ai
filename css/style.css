@@ -126,6 +126,10 @@ th{text-align:left;font-weight:500}table{border-collapse:collapse;width:100%;fon
 .four b{font:500 54px/1.1 var(--serif);letter-spacing:-.015em}.four p{font-size:29px;line-height:1.4;color:var(--soft)}
 .learned .punch{position:absolute;bottom:104px;color:var(--gold)}
 
+.ourdata h2{font-size:150px;margin-top:90px}.ourdata .lead{font-size:46px;margin-top:34px}
+.sources{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:120px}.sources div{border-top:4px solid var(--gold);padding-top:34px}
+.sources b{display:block;font:500 54px/1.12 var(--serif);letter-spacing:-.015em;min-height:122px}.sources p{font-size:34px;line-height:1.4;color:var(--soft);margin-top:22px}
+
 /* 14 */
 .vessel{position:absolute;right:0;top:0;height:1080px;width:800px;object-fit:cover}
 .solution h2{position:relative;font-size:124px;margin-top:70px}
