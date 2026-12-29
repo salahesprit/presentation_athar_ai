@@ -238,7 +238,7 @@ th{text-align:left;font-weight:500}table{border-collapse:collapse;width:100%;fon
 .pics{position:absolute;left:960px;right:110px;top:84px;display:grid;gap:22px;font-size:26px;color:var(--soft)}
 .pics img{display:block;width:100%;border-radius:14px}.pics figcaption{font-size:26px;margin-top:12px}
 .duo4{grid-template-columns:repeat(4,1fr);gap:18px}.duo4 figure+figure{margin-top:18px}.duo4>p{grid-column:1/-1}
-.grid{grid-template-columns:1fr 1fr}.grid img{height:350px;object-fit:cover}.power .grid{top:130px}.duo4 figcaption{margin-top:8px}
+.grid{grid-template-columns:1fr 1fr}.grid img{height:350px;object-fit:cover}.power .grid{top:130px}.power .square{top:84px}.square img{height:auto}.duo4 figcaption{margin-top:8px}
 
 /* damage segmentation */
 .maps{position:absolute;left:960px;right:110px;top:112px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.maps img{width:100%;height:270px;object-fit:cover;border-radius:14px}.maps figcaption{font-size:26px;margin-top:12px}

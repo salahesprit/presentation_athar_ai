@@ -172,12 +172,20 @@ const SLIDES = [
     .map(([t,d]) => `<article data-a><b>${t}</b><p>${d}</p></article>`).join("")}</div>
   <p class="punch" data-a>If a model is not sure, ATHAR says so.</p>` },
 
-power({ name: "Identify", tag: "Identify", title: "What is it?|Who made it?", look: "duo4",
-  lead: "One photo gives the type, the material and the civilisation of the object.",
-  nums: [["90.3%", "right type of object, among 22"], ["85.4%", "right civilisation, among 10"]],
+power({ name: "Artifact type", tag: "Artifact type", title: "What|is it?", look: "grid square",
+  lead: "One photo gives the family, the type and the material of the object.",
+  nums: [["90.3%", "right type of object, among 22"], ["91.1%", "right material, among 9"]],
   value: "<b>For museums:</b> a first catalogue record, ready to be checked.",
-  test: "Open museum photos: 10,951 for the type, 18,394 for the civilisation.",
-  charts: [["Type, accuracy", [["ResNet-50", 83.7], ["ConvNeXt-Tiny", 85.3], ["DINOv2-Large", 90.3, 1]]], ["Civilisation, accuracy", [["ConvNeXt-Large", 81.0], ["DINOv2 ViT-B/14", 84.1], ["Both together", 85.4, 1]]]],
+  test: "10,951 photos from The Met, Cleveland and Wikimedia.",
+  charts: [["Accuracy, by model", [["ResNet-50", 83.7], ["ConvNeXt-Tiny", 85.3], ["DINOv2-Large", 90.3, 1]]], ["Macro-F1, by model", [["ResNet-50", 80.1, 0, "0.801"], ["ConvNeXt-Tiny", 82.9, 0, "0.829"], ["DINOv2-Large", 88.4, 1, "0.884"]]]],
+  pics: pic("type-photo", "Islamic coin") + pic("type-map", "In red: what helps the model decide") }),
+
+power({ name: "Civilisation", tag: "Civilisation", title: "Who|made it?", look: "duo4",
+  lead: "One photo gives the civilisation of the object, from Egyptian to Roman.",
+  nums: [["85.4%", "right civilisation, among 10"], ["95.0%", "right one in the first 3 answers"]],
+  value: "<b>For visitors:</b> they know at once whose history they are looking at.",
+  test: "18,394 training photos and 1,155 test photos, The Met and Cleveland. Islamic and Byzantine are still confused.",
+  charts: [["Accuracy, by model", [["ConvNeXt-Large", 81.0], ["DINOv2 ViT-B/14", 84.1], ["Both together", 85.4, 1]]], ["Macro-F1, by model", [["ConvNeXt-Large", 80.2, 0, "0.802"], ["DINOv2 ViT-B/14", 83.6, 0, "0.836"], ["Both together", 84.8, 1, "0.848"]]]],
   pics: ["greek", "roman", "andean", "egyptian"].map(n => `<div>${pic(n)}${pic(n + "2", n[0].toUpperCase() + n.slice(1))}</div>`).join("") + `<p>In colour: where the model looks to decide.</p>` }),
 
 /* the whole OCR part on one slide: numbers and lines come from the four notebooks */
