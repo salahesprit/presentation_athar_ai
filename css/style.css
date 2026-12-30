@@ -147,11 +147,11 @@ th{text-align:left;font-weight:500}table{border-collapse:collapse;width:100%;fon
 /* Hannibal */
 .hannibal .in{text-align:center;padding-top:44px}.hannibal h2{font-size:84px}.hannibal .lead{font-size:32px;margin-top:4px}
 /* five guides on one line, feet fading at the same height */
-.hannibal .turn{position:absolute;left:668px;bottom:140px;width:584px;height:722px;filter:drop-shadow(0 20px 40px #5a2f1440)}
-.hannibal .turn,.hannibal figure img{-webkit-mask:linear-gradient(#000 82%,#0000 99%);mask:linear-gradient(#000 82%,#0000 99%)}
-.hannibal figure{position:absolute;bottom:50px}.hannibal figure img{height:660px;margin-bottom:0}
-.g-caesar{left:36px}.g-cleopatra{left:282px;z-index:2}.g-khaldun{left:1150px}.g-marie{left:1412px}
-.hannibal .who,.hannibal figcaption{height:90px;padding-top:10px;margin:0;font:500 38px/1.1 var(--serif);color:var(--ink);text-align:center;white-space:nowrap}.g-cleopatra figcaption{width:63%}
+.hannibal .in>.turn{position:absolute;left:668px;bottom:140px;width:584px;height:722px;filter:drop-shadow(0 20px 40px #5a2f1440)}
+.hannibal .turn{-webkit-mask:linear-gradient(#000 82%,#0000 99%);mask:linear-gradient(#000 82%,#0000 99%)}
+.hannibal figure{position:absolute;bottom:50px}.hannibal figure,.hannibal figure .turn{width:578px}.hannibal figure .turn{height:630px}
+.g-caesar{left:-99px}.g-cleopatra{left:221px}.g-khaldun{left:1096px}.g-marie{left:1406px}
+.hannibal .who,.hannibal figcaption{height:90px;padding-top:10px;margin:0;font:500 38px/1.1 var(--serif);color:var(--ink);text-align:center;white-space:nowrap}
 .hannibal .who{position:absolute;left:645px;width:630px;bottom:50px}
 .hannibal .who span,.hannibal figcaption span{display:block;font:400 26px/1.2 Figtree,"Segoe UI",sans-serif;color:var(--gold);margin-top:4px}
 

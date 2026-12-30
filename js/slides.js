@@ -121,12 +121,12 @@ const SLIDES = [
   <p class="lead" data-a>ATHAR turns any photo of a heritage object into reliable, explained and connected knowledge, in seconds.</p>
   <div class="trio3" data-a><p><strong>8</strong> AI models</p><p><strong>1</strong> platform</p><p><strong>4</strong> languages</p></div>` },
 
-/* the guides: Hannibal turns once while you scroll, the others are captures of the Unity museum */
+/* the guides: all five turn once while you scroll. The four others are the 3D avatars of the Unity museum */
 { cls: "hannibal", name: "Our guides", html: `
   ${h("Meet your guides")}
   <p class="lead" data-a>Hannibal tells the story of each object. The others guide you in our Unity museum.</p>
   ${[["caesar", "Julius Caesar", "Rome"], ["cleopatra", "Cleopatra", "Egypt"], ["khaldun", "Ibn Khaldun", "Tunis"], ["marie", "Marie-Antoinette", "France"]]
-    .map(([f, n, c]) => `<figure class="g-${f}" data-a>${img("museum/avatar-" + f, "", `${n}, guide in the virtual museum`)}<figcaption>${n}<span>${c}</span></figcaption></figure>`).join("")}
+    .map(([f, n, c]) => `<figure class="g-${f}" data-a>${turn(f, 48, 0, 880, 960)}<figcaption>${n}<span>${c}</span></figcaption></figure>`).join("")}
   ${turn("hannibal", 56, 0, 760, 940)}
   <p class="who" data-a>Hannibal<span>Carthage</span></p>` },
 
