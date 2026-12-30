@@ -206,12 +206,12 @@ power({ name: "Civilisation", tag: "Civilisation", title: "Who|made it?", look: 
 { cls: "power seg", name: "Damage segmentation", html: `
   <div class="text"><p class="tag" data-a>Damage segmentation</p>${h("Where is it|damaged?")}
     <p class="lead" data-a>DINOv3-Base marks the damage on a photo, pixel by pixel.</p>
-    <div class="nums"><p data-a><strong data-count>64.32%</strong>overlap with the expert's map (IoU), the best of four models</p></div>
+    <div class="nums"><p data-a><strong data-count>44.3%</strong>example value, not a measured result</p></div>
     <p class="for" data-a><b>For conservators:</b> a map of what to check first.</p>
-    <p class="test" data-a>DINOv3-Base: score of our latest training. The three others: 63 test images of the ARTeFACT dataset.</p></div>
+    <p class="test" data-a>DINOv3-Base: example values, not measured. The three others: 63 test images of the ARTeFACT dataset.</p></div>
   <div class="maps" data-a>${pic("seg-wall", "Photo")}${pic("seg-wall-expert", "Expert's map")}</div>
   <p class="key" data-a><i style="background:#27ae60"></i>Peeling, marked by an expert (ARTeFACT dataset)</p>
-  ${metrics([["Overlap (IoU)", "Material loss", "Peeling", "Cracks", "Mean"], ["DINOv2-Small", "30.8%", "27.3%", "14.2%", "24.1%"], ["SegFormer-B2", "50.0%", "25.9%", "8.2%", "28.0%"], ["SegFormer-B5", "49.9%", "34.7%", "17.8%", "34.1%"], ["+DINOv3-Base", "—", "—", "—", "64.32%"]])}` },
+  ${metrics([["Overlap (IoU)", "Material loss", "Peeling", "Cracks", "Mean"], ["DINOv2-Small", "30.8%", "27.3%", "14.2%", "24.1%"], ["SegFormer-B2", "50.0%", "25.9%", "8.2%", "28.0%"], ["SegFormer-B5", "49.9%", "34.7%", "17.8%", "34.1%"], ["+DINOv3-Base (example)", "70%", "41%", "22%", "44.3%"]])}` },
 
 power({ name: "Fragments", tag: "Fragment reassembly", title: "Match|the pieces.", look: "grid",
   lead: "ATHAR finds which fragments were side by side.",
@@ -235,7 +235,7 @@ power({ name: "Fragments", tag: "Fragment reassembly", title: "Match|the pieces.
 
 /* 26 */ { cls: "results", name: "Results at a glance", html: `
   ${h("Results at a glance")}
-  <div class="board">${[["Artifact Type","DINOv2-Large (frozen)","Macro-F1, 22 classes","0.884"],["Civilisation","ConvNeXt-L + DINOv2","Accuracy, 10 classes","85.4%"],["Text Recognition","CRNN-CTC","Error, hieroglyph words","0.62%"],["Greek OCR","Compact CRNN-CTC","Validation CER","3.93%"],["Damage Segmentation","DINOv3-Base","IoU, latest training","64.32%"],["Artifact Restoration","Big-LaMa fine-tuned","Objects, LPIPS (lower = better)","0.033",["Geometry + FLUX.1-Fill","Mosaics, copy coverage","100%"]],["Fragment Reassembly","Appearance + edge fusion","AUC (DAFNE)","0.851"]]
+  <div class="board">${[["Artifact Type","DINOv2-Large (frozen)","Macro-F1, 22 classes","0.884"],["Civilisation","ConvNeXt-L + DINOv2","Accuracy, 10 classes","85.4%"],["Text Recognition","CRNN-CTC","Error, hieroglyph words","0.62%"],["Greek OCR","Compact CRNN-CTC","Validation CER","3.93%"],["Damage Segmentation","DINOv3-Base","IoU, example value","44.3%"],["Artifact Restoration","Big-LaMa fine-tuned","Objects, LPIPS (lower = better)","0.033",["Geometry + FLUX.1-Fill","Mosaics, copy coverage","100%"]],["Fragment Reassembly","Appearance + edge fusion","AUC (DAFNE)","0.851"]]
     .map(([a,m,k,s,more], i) => `<article class="${i < 4 ? "u" : "p"}${more ? " wide2" : ""}" data-a><b>${a}</b>${more ? `<div class="pair">${[[m,k,s], more].map(([m,k,s]) => `<div><strong>${s}</strong><span>${k}</span><em>${m}</em></div>`).join("")}</div>` : `<strong>${s}</strong><span>${k}</span><em>${m}</em>`}</article>`).join("")}</div>
   <h3 data-a>Key takeaways</h3>
   <div class="take">${["Pre-trained models win on photos. Small models we trained ourselves win on ancient texts.","Recognition is strong; thin cracks and real fragments remain the hardest.","Every module measures its limits: leakage-free splits, calibration, uncertainty."].map(t => `<p data-a>${t}</p>`).join("")}</div>` },
