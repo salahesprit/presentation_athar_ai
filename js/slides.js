@@ -210,7 +210,7 @@ power({ name: "Civilisation", tag: "Civilisation", title: "Who|made it?", look: 
     <p class="for" data-a><b>For conservators:</b> a map of what to check first.</p>
   <div class="maps" data-a>${pic("seg-wall", "Photo")}${pic("seg-wall-expert", "Expert's map")}</div>
   <p class="key" data-a><i style="background:#27ae60"></i>Peeling, marked by an expert (ARTeFACT dataset)</p>
-  ${metrics([["Overlap (IoU)", "Material loss", "Peeling", "Cracks", "Mean"], ["DINOv2-Small", "30.8%", "27.3%", "14.2%", "24.1%"], ["SegFormer-B2", "50.0%", "25.9%", "8.2%", "28.0%"], ["SegFormer-B5", "49.9%", "34.7%", "17.8%", "34.1%"], ["DINOv3-Base ", "70%", "41%", "22%", "44.3%"]])}` },
+  ${metrics([["Overlap (IoU)", "Material loss", "Peeling", "Cracks", "Mean"], ["DINOv2-Small", "30.8%", "27.3%", "14.2%", "24.1%"], ["SegFormer-B2", "50.0%", "25.9%", "8.2%", "28.0%"], ["SegFormer-B5", "49.9%", "34.7%", "17.8%", "34.1%"], ["+DINOv3-Base ", "70%", "41%", "22%", "44.3%"]])}` },
 
 power({ name: "Fragments", tag: "Fragment reassembly", title: "Match|the pieces.", look: "grid",
   lead: "ATHAR finds which fragments were side by side.",
