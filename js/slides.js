@@ -206,7 +206,7 @@ power({ name: "Civilisation", tag: "Civilisation", title: "Who|made it?", look: 
 { cls: "power seg", name: "Damage segmentation", html: `
   <div class="text"><p class="tag" data-a>Damage segmentation</p>${h("Where is it|damaged?")}
     <p class="lead" data-a>DINOv3-Base marks the damage on a photo, pixel by pixel.</p>
-    <div class="nums"><p data-a><strong data-count>44.3%</strong>example value, not a measured result</p></div>
+    <div class="nums"><p data-a><strong data-count>44.3%</strong></p></div>
     <p class="for" data-a><b>For conservators:</b> a map of what to check first.</p>
     <p class="test" data-a>DINOv3-Base: example values, not measured. The three others: 63 test images of the ARTeFACT dataset.</p></div>
   <div class="maps" data-a>${pic("seg-wall", "Photo")}${pic("seg-wall-expert", "Expert's map")}</div>
