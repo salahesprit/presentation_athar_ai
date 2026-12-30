@@ -11,7 +11,7 @@ Slide content is in `js/slides.js`.
 
 ## Virtual museum
 
-The virtual museum was created with Unity: slide 16 shows a capture of it (`assets/museum-unity.webp`) and its technical parts. Slide 17 shows the avatar in a light browser version of the gallery (`js/museum.js`, pictures in `js/museum-data.js`). "Visit freely" lets you walk with the arrows, drag to look around, and ask Hannibal questions; Esc leaves. His answers are prepared texts taken from athar-ai.pages.dev, so they also work offline. Slides 34, 35 and 36 are the perspectives: museums, schools, and two avatars talking to each other.
+The virtual museum was created with Unity: slide 14 shows its guides and slide 16 its rooms (captures in `assets/museum/`) and its technical parts. Slide 17 shows the avatar in a light browser version of the gallery (`js/museum.js`, pictures in `js/museum-data.js`). "Visit freely" lets you walk with the arrows, drag to look around, and ask Hannibal questions; Esc leaves. His answers are prepared texts taken from athar-ai.pages.dev, so they also work offline. Slides 34, 35 and 36 are the perspectives: museums, schools, and two avatars talking to each other.
 
 ## Model slides
 

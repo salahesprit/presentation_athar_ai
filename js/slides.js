@@ -121,11 +121,14 @@ const SLIDES = [
   <p class="lead" data-a>ATHAR turns any photo of a heritage object into reliable, explained and connected knowledge, in seconds.</p>
   <div class="trio3" data-a><p><strong>8</strong> AI models</p><p><strong>1</strong> platform</p><p><strong>4</strong> languages</p></div>` },
 
-/* Hannibal turns once while you scroll */
-{ cls: "hannibal", name: "Hannibal", behind: "<h2>Hanni</h2><h2>bal</h2>", html: `
+/* the guides: Hannibal turns once while you scroll, the others are captures of the Unity museum */
+{ cls: "hannibal", name: "Our guides", html: `
+  ${h("Meet your guides")}
+  <p class="lead" data-a>Hannibal tells the story of each object. The others guide you in our Unity museum.</p>
   ${turn("hannibal", 56, 0, 760, 940)}
-  <p class="who" data-a>Our 3D guide</p>
-  <div class="says" data-a><span class="wave">${"<i></i>".repeat(7)}</span><p>He tells the story of each object, in your language.</p></div>` },
+  <p class="who" data-a>Hannibal<span>Carthage</span></p>
+  ${[["cleopatra", "Cleopatra", "Egypt"], ["khaldun", "Ibn Khaldun", "Tunis"], ["caesar", "Julius Caesar", "Rome"], ["marie", "Marie-Antoinette", "France"]]
+    .map(([f, n, c], i) => `<figure class="g${i}" data-a>${img("museum/guide-" + f, "", `${n}, guide in the virtual museum`)}<figcaption>${n}<span>${c}</span></figcaption></figure>`).join("")}` },
 
 /* the museum's own 3D scans */
 { cls: "museum3d", name: "3D collection", html: `
@@ -137,10 +140,10 @@ const SLIDES = [
 /* the museum itself: made with Unity. The picture is a capture of it */
 { cls: "unity", name: "Virtual museum", html: `
   <div class="text"><p class="tag" data-a>Our virtual museum</p>${h("Step inside|the museum")}
-  <p class="lead" data-a>We created the virtual museum with Unity. Hannibal walks with you and explains the collection.</p>
+  <p class="lead" data-a>We created the virtual museum with Unity. At the door of a gallery, a historical guide offers you a tour.</p>
   <blockquote data-a>“You give me one photo. Eight models study it. Then I tell you its story.”</blockquote>${visitButton}</div>
-  <figure data-a>${img("museum-unity", "", "Capture of the virtual museum: a gallery with columns, paintings and sculptures")}<figcaption>Capture of our virtual museum, made with Unity</figcaption></figure>
-  <dl>${[["Engine", "Unity, in real-time 3D"], ["Visit", "You walk online, room by room"], ["Objects", "Real pieces, scanned in 3D by their museum"], ["Guide", "Hannibal, our talking 3D avatar"]]
+  <figure data-a><div class="rooms">${[["entrance", "Entrance of the museum"], ["egypt", "Egyptian gallery"], ["rome", "Roman gallery"], ["apollo", "Apollo gallery"]].map(([f, a]) => img("museum/room-" + f, "", a)).join("")}</div><figcaption>Captures of our virtual museum, made with Unity</figcaption></figure>
+  <dl>${[["Engine", "Unity, in real-time 3D"], ["Visit", "You walk online, room by room"], ["Objects", "Real pieces, scanned in 3D by their museum"], ["Guides", "Cleopatra, Caesar, Ibn Khaldun, Marie-Antoinette"]]
     .map(([t, d]) => `<div data-a><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>` },
 { cls: "statue museum side", name: "Ask Hannibal", at: 2, html: `${img("museum2", "flat bg")}
   <div class="text"><p class="tag" data-a>The Apis bull, 400–100 BC</p>${h("Ask him|what you want")}

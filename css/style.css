@@ -42,7 +42,6 @@ th{text-align:left;font-weight:500}table{border-collapse:collapse;width:100%;fon
 /* giant words, set behind the vase */
 .behind{text-align:center;white-space:nowrap;pointer-events:none!important}
 .behind h1,.behind h2{font-weight:500;color:var(--ink)}
-.hannibal>.behind{justify-content:center;gap:230px}.hannibal>.behind h2{width:835px;text-align:left}.hannibal>.behind h2:first-child{text-align:right}.hannibal>.behind h2{font-size:300px;letter-spacing:-.03em;line-height:1}
 .cover.behind h1{font-size:370px;letter-spacing:-.035em;line-height:1;margin-top:110px}
 .phase.behind h2{font-size:350px;letter-spacing:-.03em;line-height:1;margin-top:70px}
 .team.behind{display:flex;justify-content:space-between;padding:120px 0 0}.team.behind h2{font-size:236px;line-height:1}
@@ -144,12 +143,12 @@ th{text-align:left;font-weight:500}table{border-collapse:collapse;width:100%;fon
 .turn{position:relative}.turn img,.turn canvas{position:absolute;inset:0;width:100%;height:100%}.turn.live3d img{visibility:hidden}
 
 /* Hannibal */
-.hannibal.behind{display:flex;justify-content:center;gap:230px;padding:170px 0 0 200px}.hannibal.behind h2{font-size:300px;letter-spacing:-.03em;line-height:1}
-.hannibal.behind h2:first-child{width:835px;text-align:right}.hannibal.behind h2+h2{width:835px;text-align:left}
-.hannibal .turn{position:absolute;left:630px;bottom:-30px;width:860px;height:1064px;filter:drop-shadow(0 20px 50px #5a2f1440);-webkit-mask:linear-gradient(#000 82%,#0000 99%);mask:linear-gradient(#000 82%,#0000 99%)}
-.hannibal .who{position:absolute;left:110px;bottom:92px;font:italic 400 50px/1.2 var(--serif)}
-.hannibal .says{position:absolute;right:110px;bottom:92px;width:400px;font:italic 400 40px/1.28 var(--serif);text-align:right}
-.says .wave{justify-content:flex-end;margin-bottom:22px}
+.hannibal .in{text-align:center;padding-top:44px}.hannibal h2{font-size:84px}.hannibal .lead{font-size:32px;margin-top:4px}
+.hannibal .turn{position:absolute;left:645px;bottom:60px;width:630px;height:779px;filter:drop-shadow(0 20px 50px #5a2f1440);-webkit-mask:linear-gradient(#000 80%,#0000 97%);mask:linear-gradient(#000 80%,#0000 97%)}
+.hannibal figure{position:absolute;width:500px}.hannibal figure img{width:500px;height:325px;object-fit:cover;border-radius:18px;box-shadow:0 20px 50px #5a2f1440}
+.g0,.g1{left:110px}.g2,.g3{right:110px}.g0,.g2{top:214px}.g1,.g3{top:630px}
+.hannibal .who,.hannibal figcaption{font:500 40px/1.1 var(--serif);color:var(--ink);margin-top:14px;text-align:center}.hannibal .who{position:absolute;left:645px;width:630px;bottom:46px}
+.hannibal .who span,.hannibal figcaption span{font:400 27px Figtree,"Segoe UI",sans-serif;color:var(--gold);margin-left:16px}
 
 /* 3D collection and the wall of pages */
 .show{position:absolute;inset:0;perspective:2200px;perspective-origin:50% 48%}
@@ -190,7 +189,7 @@ th{text-align:left;font-weight:500}table{border-collapse:collapse;width:100%;fon
 .unity .text{position:absolute;left:110px;top:0;bottom:0;width:660px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .unity h2{font-size:92px;margin:14px 0 34px}.unity .tag{color:var(--gold)}
 .unity blockquote{font:italic 400 40px/1.3 var(--serif);font-variation-settings:"opsz" 11;padding-left:30px;border-left:2px solid var(--gold);margin-top:36px}
-.unity figure{position:absolute;left:850px;right:110px;top:110px}.unity figure img{width:100%;height:auto;border-radius:18px;box-shadow:0 30px 70px #5a2f1445}
+.unity figure{position:absolute;left:850px;right:110px;top:110px}.rooms{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rooms img{width:100%;height:236px;object-fit:cover;border-radius:14px;box-shadow:0 16px 40px #5a2f1440}
 .unity dl{position:absolute;left:850px;right:110px;bottom:96px;display:grid;grid-template-columns:1fr 1fr;gap:26px 44px}.unity dl div{border-top:1px solid var(--line);padding-top:18px}
 .unity dt{font:500 40px/1.1 var(--serif);color:var(--gold)}.unity dd{font-size:28px;line-height:1.35;color:var(--soft);margin-top:6px}
 
@@ -338,11 +337,11 @@ figcaption{font-size:24px;line-height:1.35;color:var(--soft);margin-top:16px}
 .overview #stage>.slide{position:relative;inset:auto;width:384px;height:216px;visibility:visible!important;opacity:1!important;transform:none!important;overflow:hidden;background:var(--ground);border-radius:10px;cursor:pointer;pointer-events:auto;box-shadow:0 0 0 1px #d8c6ae}
 .overview .slide.now{outline:3px solid var(--gold);outline-offset:3px}
 .overview .in,.overview .slide>.behind{position:absolute;left:0;top:0;width:1920px;height:1080px;right:auto;bottom:auto;transform:scale(.2);transform-origin:0 0;pointer-events:none}
-.overview .flat{display:block}.overview .team>.behind,.overview .hannibal>.behind{display:flex}
+.overview .flat{display:block}.overview .team>.behind{display:flex}
 .overview .w>span,.overview .screen{transform:none!important}.overview [data-a]{opacity:1!important;translate:none!important;rotate:none!important}.overview .crack{stroke-dashoffset:0}
 .slide>.behind{position:absolute;inset:0;font-size:30px}
 .cover>.behind h1{font-size:370px;letter-spacing:-.035em;line-height:1;margin-top:110px}.phase>.behind h2{font-size:350px;letter-spacing:-.03em;line-height:1;margin-top:70px}
-.hannibal>.behind{padding:170px 0 0 200px}.team>.behind{justify-content:space-between;padding-top:120px}.team>.behind h2{width:740px;font-size:236px;line-height:1;text-align:right}.team>.behind h2+h2{text-align:left}
+.team>.behind{justify-content:space-between;padding-top:120px}.team>.behind h2{width:740px;font-size:236px;line-height:1;text-align:right}.team>.behind h2+h2{text-align:left}
 
 .calm *{animation:none!important;transition:none!important}.calm .crack{stroke-dashoffset:0}
 
@@ -350,7 +349,7 @@ figcaption{font-size:24px;line-height:1.35;color:var(--soft);margin-top:16px}
 @page{size:1920px 1080px;margin:0}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
-  #hud,#bar,#visit,#hall,#gl,#track,#back,#glow{display:none!important}.flat{display:block}.team>.behind,.hannibal>.behind{display:flex}
+  #hud,#bar,#visit,#hall,#gl,#track,#back,#glow{display:none!important}.flat{display:block}.team>.behind{display:flex}
   #stage{position:static;transform:none;height:auto}
   #stage>.slide{position:relative;inset:auto;width:1920px;height:1080px;overflow:hidden;background:var(--ground);visibility:visible!important;opacity:1!important;transform:none!important;break-after:page}
   .w>span,.screen{transform:none!important}[data-a]{opacity:1!important;translate:none!important;rotate:none!important}.crack{stroke-dashoffset:0!important}
