@@ -19,6 +19,8 @@ img{display:block}ul,ol{list-style:none}em,i{font-style:normal}
 .slide.now{pointer-events:auto}
 .in{position:absolute;inset:0;padding:96px 110px}
 .slide :has(>[data-a]){perspective:1700px}
+/* page number, on every slide but the cover */
+.in>.page{position:absolute;right:26px;bottom:24px;margin:0;min-width:58px;padding:9px 0;text-align:center;border-radius:12px;background:#fbf5eae6;font:600 28px/1 Figtree,"Segoe UI",sans-serif;color:var(--gold);z-index:5;font-variant-numeric:tabular-nums}
 article{transition:transform .4s ease-out,background .3s,border-color .3s}
 .flat{display:none}.nogl .flat{display:block}
 

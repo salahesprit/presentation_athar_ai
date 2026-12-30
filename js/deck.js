@@ -14,7 +14,7 @@
   const S = SLIDES.map((d, i) => {
     const e = document.createElement("section"), kind = d.cls.split(" ").find(c => LONG[c]);
     e.className = "slide " + d.cls; e.id = "s" + (i + 1); e.setAttribute("aria-label", `${i + 1}. ${d.name}`);
-    e.innerHTML = `${d.behind ? `<div class="behind flat">${d.behind}</div>` : ""}<div class="in">${d.html}</div>`; stage.append(e);
+    e.innerHTML = `${d.behind ? `<div class="behind flat">${d.behind}</div>` : ""}<div class="in">${d.html}${i ? `<p class="page">${i + 1}</p>` : ""}</div>`; stage.append(e);
     let back = null; if (d.behind) { back = document.createElement("div"); back.className = "slide behind " + d.cls; back.innerHTML = d.behind; back.setAttribute("aria-hidden", "true"); $("#back").append(back); }
     const hold = kind ? LONG[kind] : .35, start = acc; acc += hold + 1;
     return { e, back, d, i, start, hold, end: start + hold, anchor: start + hold * .8, scrub: !!kind,
