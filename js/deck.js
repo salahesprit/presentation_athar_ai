@@ -307,7 +307,7 @@
     if (k === "Escape" && overview) return setOverview(false);
     if (k === "o" || k === "O") return setOverview(!overview);
     if (k === "f" || k === "F") return full();
-    if (overview || e.target.tagName === "VIDEO") return;
+    if (overview || e.target.tagName === "VIDEO" && !k.startsWith("Page")) return;      // the arrows seek in the film, a clicker still changes slide
     if ((k === " " || k === "Enter") && e.target.tagName === "BUTTON") return;
     if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) step(1);
     else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) step(-1);

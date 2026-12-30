@@ -253,6 +253,11 @@ power({ name: "Fragments", tag: "Fragment reassembly", title: "Match|the pieces.
   <ol class="live">${["Object type","Era &amp; culture","Inscriptions","Symbols","Condition &amp; damage","Reconstruction"].map((t, i) => `<li data-step><i>${i + 1}</i>${t}</li>`).join("")}</ol>
   <div class="device"><div class="lid">${[1,2,3,4,5,6].map(i => `<img data-shot src="${A}site/k${i}.webp" alt="ATHAR analysis of a Greek lekythos, step ${i}">`).join("")}</div><div class="deck"></div></div>`}` },
 
+/* the film of the website: click to play, it pauses when you leave the slide */
+{ cls: "film", name: "Website demo", html: `
+  ${h("Discover our website")}
+  <div class="reel" data-a><video src="${A}website-demo.mp4" poster="${A}website-demo.webp" controls playsinline preload="metadata"></video></div>` },
+
 { cls: "users offers", name: "Our offer", html: `
   ${h("One engine, three offers")}
   <div class="trio">${[["user","Visitors","A guide in your pocket.",["Take a photo, hear the story","Four languages, day and night"]],["museum","Museums &amp; sites","A guide beside every object.",["First catalogue records and damage maps","A virtual museum open to the world"]],["lens","Schools","A history class you can talk to.",["Hannibal answers the students","Visit the collection from the classroom"]]]
