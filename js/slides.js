@@ -125,10 +125,10 @@ const SLIDES = [
 { cls: "hannibal", name: "Our guides", html: `
   ${h("Meet your guides")}
   <p class="lead" data-a>Hannibal tells the story of each object. The others guide you in our Unity museum.</p>
+  ${[["caesar", "Julius Caesar", "Rome"], ["cleopatra", "Cleopatra", "Egypt"], ["khaldun", "Ibn Khaldun", "Tunis"], ["marie", "Marie-Antoinette", "France"]]
+    .map(([f, n, c]) => `<figure class="g-${f}" data-a>${img("museum/avatar-" + f, "", `${n}, guide in the virtual museum`)}<figcaption>${n}<span>${c}</span></figcaption></figure>`).join("")}
   ${turn("hannibal", 56, 0, 760, 940)}
-  <p class="who" data-a>Hannibal<span>Carthage</span></p>
-  ${[["cleopatra", "Cleopatra", "Egypt"], ["khaldun", "Ibn Khaldun", "Tunis"], ["caesar", "Julius Caesar", "Rome"], ["marie", "Marie-Antoinette", "France"]]
-    .map(([f, n, c], i) => `<figure class="g${i}" data-a>${img("museum/guide-" + f, "", `${n}, guide in the virtual museum`)}<figcaption>${n}<span>${c}</span></figcaption></figure>`).join("")}` },
+  <p class="who" data-a>Hannibal<span>Carthage</span></p>` },
 
 /* the museum's own 3D scans */
 { cls: "museum3d", name: "3D collection", html: `

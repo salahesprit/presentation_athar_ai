@@ -144,11 +144,14 @@ th{text-align:left;font-weight:500}table{border-collapse:collapse;width:100%;fon
 
 /* Hannibal */
 .hannibal .in{text-align:center;padding-top:44px}.hannibal h2{font-size:84px}.hannibal .lead{font-size:32px;margin-top:4px}
-.hannibal .turn{position:absolute;left:645px;bottom:60px;width:630px;height:779px;filter:drop-shadow(0 20px 50px #5a2f1440);-webkit-mask:linear-gradient(#000 80%,#0000 97%);mask:linear-gradient(#000 80%,#0000 97%)}
-.hannibal figure{position:absolute;width:500px}.hannibal figure img{width:500px;height:325px;object-fit:cover;border-radius:18px;box-shadow:0 20px 50px #5a2f1440}
-.g0,.g1{left:110px}.g2,.g3{right:110px}.g0,.g2{top:214px}.g1,.g3{top:630px}
-.hannibal .who,.hannibal figcaption{font:500 40px/1.1 var(--serif);color:var(--ink);margin-top:14px;text-align:center}.hannibal .who{position:absolute;left:645px;width:630px;bottom:46px}
-.hannibal .who span,.hannibal figcaption span{font:400 27px Figtree,"Segoe UI",sans-serif;color:var(--gold);margin-left:16px}
+/* five guides on one line, feet fading at the same height */
+.hannibal .turn{position:absolute;left:668px;bottom:140px;width:584px;height:722px;filter:drop-shadow(0 20px 40px #5a2f1440)}
+.hannibal .turn,.hannibal figure img{-webkit-mask:linear-gradient(#000 82%,#0000 99%);mask:linear-gradient(#000 82%,#0000 99%)}
+.hannibal figure{position:absolute;bottom:50px}.hannibal figure img{height:660px;margin-bottom:0}
+.g-caesar{left:36px}.g-cleopatra{left:282px;z-index:2}.g-khaldun{left:1150px}.g-marie{left:1412px}
+.hannibal .who,.hannibal figcaption{height:90px;padding-top:10px;margin:0;font:500 38px/1.1 var(--serif);color:var(--ink);text-align:center;white-space:nowrap}.g-cleopatra figcaption{width:63%}
+.hannibal .who{position:absolute;left:645px;width:630px;bottom:50px}
+.hannibal .who span,.hannibal figcaption span{display:block;font:400 26px/1.2 Figtree,"Segoe UI",sans-serif;color:var(--gold);margin-top:4px}
 
 /* 3D collection and the wall of pages */
 .show{position:absolute;inset:0;perspective:2200px;perspective-origin:50% 48%}
